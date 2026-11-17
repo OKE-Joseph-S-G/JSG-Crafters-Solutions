@@ -16,7 +16,8 @@ const links = [
 export default function Header({ site, auth }) {
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const { url, locale } = usePage();
+    const { url } = usePage();
+    const { locale } = usePage().props;
     const t = useT();
 
     useEffect(() => {
