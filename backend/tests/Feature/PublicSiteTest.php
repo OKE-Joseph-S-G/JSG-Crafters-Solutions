@@ -54,6 +54,16 @@ class PublicSiteTest extends TestCase
         $this->assertGreaterThanOrEqual(4, Testimonial::where('is_active', true)->count());
     }
 
+    public function test_english_pages_translate_database_content(): void
+    {
+        $response = $this->get('/en/projets');
+
+        $response->assertOk();
+        $response->assertSee('Projects', false);
+        // Le contenu issu de la base est traduit via content-en.json
+        $this->assertStringNotContainsString('Facturation &amp; Encaissement', $response->getContent());
+    }
+
     public function test_english_pages_are_available(): void
     {
         $this->get('/en')->assertOk()->assertSee('"locale":"en"', false);

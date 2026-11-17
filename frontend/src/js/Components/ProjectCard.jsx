@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Link } from '@inertiajs/react';
 import { categoryLabel } from '../lib/projectCategories';
+import { useT } from '../lib/i18n';
 
 const MAX_TILT = 3.5;
 
@@ -13,6 +14,7 @@ function canTilt() {
 }
 
 export default function ProjectCard({ project, index = 0 }) {
+    const t = useT();
     const visualRef = useRef(null);
 
     const handleMove = (event) => {
@@ -63,9 +65,9 @@ export default function ProjectCard({ project, index = 0 }) {
             </Link>
 
             <div className="projectCard__meta">
-                <span>{categoryLabel(project.category)}</span>
+                <span>{t(categoryLabel(project.category))}</span>
                 {project.year ? <span>{project.year}</span> : null}
-                {project.is_featured ? <span className="projectCard__star">Sélection</span> : null}
+                {project.is_featured ? <span className="projectCard__star">{t('Sélection')}</span> : null}
             </div>
 
             <h3>
@@ -77,7 +79,7 @@ export default function ProjectCard({ project, index = 0 }) {
                 <div className="projectCard__proof">
                     <span className="projectCard__proofLabel">
                         <i className="ti ti-trending-up" aria-hidden="true" />
-                        Résultat
+                        {t('Résultat')}
                     </span>
                     <p>{project.result}</p>
                 </div>

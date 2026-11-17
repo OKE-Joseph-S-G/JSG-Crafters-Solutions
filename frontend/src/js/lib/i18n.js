@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { usePage } from '@inertiajs/react';
+import contentEn from './content-en.json';
 
 /**
  * Traductions « chaîne française → chaîne anglaise ».
@@ -273,11 +274,21 @@ const en = {
     'Apprendre en continu, livrer avec rigueur.': 'Keep learning, deliver with rigor.',
     'Vous cherchez un profil Full Stack fiable ?': 'Looking for a reliable Full Stack profile?',
     'Disponible pour une mission, un renfort d’équipe ou un projet complet. Un appel de 15 minutes suffit pour vérifier l’adéquation.': 'Available for an assignment, team support or a full project. A 15-minute call is enough to check the fit.',
+
+    // Libellés de catégories
+    'Projet web': 'Web project',
+    'Application mobile': 'Mobile app',
+    'Application desktop': 'Desktop app',
+    'Projet design': 'Design project',
+    'Projet': 'Project',
+    'Voir le projet': 'View project',
+    'Étude de cas': 'Case study',
+    'Consulter mon CV': 'View my CV',
 };
 
 export function translator(locale) {
     if (locale === 'en') {
-        return (text) => en[text] || text;
+        return (text) => en[text] || contentEn[text] || text;
     }
 
     return (text) => text;

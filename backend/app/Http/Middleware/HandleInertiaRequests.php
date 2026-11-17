@@ -30,7 +30,17 @@ class HandleInertiaRequests extends Middleware
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
             ],
-            'site' => fn () => SiteSettings::all(),
+            'site' => function () {
+                $site = SiteSettings::all();
+
+                foreach ($site as $key => $value) {
+                    if (is_string($value)) {
+                        $site[$key] = \App\Support\ContentTranslator::text($value);
+                    }
+                }
+
+                return $site;
+            },
             'locale' => fn () => app()->getLocale(),
             'notifications' => function () use ($request) {
                 if (! $request->user()?->is_admin) {

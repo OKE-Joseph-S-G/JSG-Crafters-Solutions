@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Support;
+
+class ContentTranslator
+{
+    private static ?array $map = null;
+
+    /** Champs traduits par type de contenu. */
+    private const FIELDS = [
+        'experience' => ['role', 'company', 'description'],
+        'education' => ['degree', 'school', 'description'],
+        'skill' => ['category', 'level'],
+        'service' => ['name', 'description', 'price_label', 'tagline'],
+        'faq' => ['question', 'answer'],
+        'step' => ['title', 'description'],
+        'testimonial' => ['role', 'company', 'quote'],
+        'project' => ['title', 'summary', 'description', 'problem', 'solution', 'result', 'category'],
+    ];
+
+    public static function text(?string $value): ?string
+    {
+        if ($value === null || app()->getLocale() !== 'en') {
+            return $value;
+        }
+
+        if (self::$map === null) {
+            $path = lang_path('en-content.json');
+            self::$map = is_file($path)
+                ? (json_decode((string) file_get_contents($path), true) ?: [])
+                : [];
+        }
+
+        return self::$map[$value] ?? $value;
+    }
+
+    /** @return array<string, mixed> */
+    public static function model($model, string $type): array
+    {
+        $data = is_array($model) ? $model : $model->toArray();
+
+        foreach (self::FIELDS[$type] ?? [] as $field) {
+            if (array_key_exists($field, $data)) {
+                $data[$field] = self::text($data[$field]);
+            }
+        }
+
+        return $data;
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    public static function collection($models, string $type): array
+    {
+        return collect($models)->map(fn ($model) => self::model($model, $type))->all();
+    }
+}
