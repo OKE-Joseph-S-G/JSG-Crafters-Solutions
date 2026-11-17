@@ -54,6 +54,22 @@ class PublicSiteTest extends TestCase
         $this->assertGreaterThanOrEqual(4, Testimonial::where('is_active', true)->count());
     }
 
+    public function test_english_pages_are_available(): void
+    {
+        $this->get('/en')->assertOk()->assertSee('"locale":"en"', false);
+        $this->get('/en/projets')->assertOk();
+        $this->get('/en/cv')->assertOk();
+        $this->get('/en/mentions-legales')->assertOk();
+    }
+
+    public function test_sitemap_contains_english_alternates(): void
+    {
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertSee('hreflang="en"', false)
+            ->assertSee(url('/en'), false);
+    }
+
     public function test_journey_page_renders(): void
     {
         $this->get('/parcours')->assertOk();

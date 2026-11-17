@@ -29,6 +29,15 @@ Route::get('/cv', CvController::class)->name('cv');
 Route::get('/mentions-legales', LegalController::class)->name('legal');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
+Route::prefix('en')->group(function () {
+    Route::get('/', HomeController::class)->name('home.en');
+    Route::get('/projets', [ProjectController::class, 'index'])->name('projects.index.en');
+    Route::get('/projets/{project:slug}', [ProjectController::class, 'show'])->name('projects.show.en');
+    Route::get('/parcours', JourneyController::class)->name('journey.en');
+    Route::get('/cv', CvController::class)->name('cv.en');
+    Route::get('/mentions-legales', LegalController::class)->name('legal.en');
+});
+
 Route::post('/devis', [QuoteController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('quotes.store');

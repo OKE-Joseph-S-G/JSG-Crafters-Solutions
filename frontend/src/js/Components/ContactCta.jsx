@@ -1,5 +1,7 @@
-import { Link, usePage } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
+import LocalizedLink from './LocalizedLink';
 import { whatsappLink } from '../lib/contact';
+import { useT } from '../lib/i18n';
 
 export default function ContactCta({
     eyebrow = 'Contact',
@@ -8,20 +10,22 @@ export default function ContactCta({
     showQuote = true,
 }) {
     const { site } = usePage().props;
+    const t = useT();
     const whatsapp = whatsappLink(site.whatsapp);
 
     return (
         <div className="contactCta reveal">
             <div className="contactCta__copy">
-                <span className="hero__eyebrow">{eyebrow}</span>
-                <h2>{title}</h2>
+                <span className="hero__eyebrow">{t(eyebrow)}</span>
+                <h2>{t(title)}</h2>
                 <p>
-                    {text ||
-                        'Un échange clair, un devis détaillé et une réponse sous 24 h ouvrées. Choisissez le canal qui vous convient.'}
+                    {text
+                        ? t(text)
+                        : t('Un échange clair, un devis détaillé et une réponse sous 24 h ouvrées. Choisissez le canal qui vous convient.')}
                 </p>
                 <span className="contactCta__promise">
                     <i className="ti ti-clock-hour-4" aria-hidden="true" />
-                    Réponse sous 24 h ouvrées
+                    {t('Réponse sous 24 h ouvrées')}
                 </span>
             </div>
 
@@ -33,14 +37,14 @@ export default function ContactCta({
                         rel="noopener noreferrer"
                         className="btn btn--primary"
                     >
-                        Réserver un appel de 15 min
+                        {t('Réserver un appel de 15 min')}
                         <i className="ti ti-calendar-event" aria-hidden="true" />
                     </a>
                 ) : showQuote ? (
-                    <Link href="/#contact" className="btn btn--primary">
-                        Démarrer un projet
+                    <LocalizedLink href="/#contact" className="btn btn--primary">
+                        {t('Démarrer un projet')}
                         <i className="ti ti-arrow-up-right" aria-hidden="true" />
-                    </Link>
+                    </LocalizedLink>
                 ) : null}
 
                 {whatsapp ? (
@@ -56,7 +60,7 @@ export default function ContactCta({
                 ) : null}
 
                 <a href={`mailto:${site.email}`} className="btn btn--link">
-                    Écrire un e-mail
+                    {t('Écrire un e-mail')}
                     <i className="ti ti-arrow-right" aria-hidden="true" />
                 </a>
             </div>

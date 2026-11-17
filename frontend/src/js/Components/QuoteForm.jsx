@@ -1,6 +1,7 @@
-import { useForm } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import { countries, countryByCode, DEFAULT_COUNTRY } from '../lib/countries';
+import { useT } from '../lib/i18n';
 
 const budgets = [
     { value: '', label: 'Budget non défini' },
@@ -18,6 +19,7 @@ export default function QuoteForm({ services }) {
     const [succeeded, setSucceeded] = useState(false);
     const [shake, setShake] = useState(false);
     const [budgetChoice, setBudgetChoice] = useState('');
+    const t = useT();
 
     const serviceOptions = useMemo(() => {
         const names = (services || []).map((service) => service.name);
@@ -35,6 +37,7 @@ export default function QuoteForm({ services }) {
         consent: false,
         website: '',
         started_at: startedAt,
+        locale: usePage().props.locale,
     });
 
     function changeCountry(code) {
@@ -78,17 +81,16 @@ export default function QuoteForm({ services }) {
                     <circle className="formSuccess__circle" cx="26" cy="26" r="23" fill="none" />
                     <path className="formSuccess__tick" fill="none" d="M15 27l8 8 15-17" />
                 </svg>
-                <h3>Demande envoyée.</h3>
+                <h3>{t('Demande envoyée.')}</h3>
                 <p>
-                    Votre demande est bien enregistrée. Je vous réponds sous 24 h ouvrées avec une première lecture
-                    de votre besoin.
+                    {t('Votre demande est bien enregistrée. Je vous réponds sous 24 h ouvrées avec une première lecture de votre besoin.')}
                 </p>
                 <button
                     type="button"
                     className="btn btn--ghost btn--small"
                     onClick={() => setSucceeded(false)}
                 >
-                    Envoyer une autre demande
+                    {t('Envoyer une autre demande')}
                 </button>
             </div>
         );
@@ -98,7 +100,7 @@ export default function QuoteForm({ services }) {
         <form className={`quoteForm ${shake ? 'is-shaking' : ''}`} onSubmit={submit} noValidate>
             <div className="quoteForm__grid">
                 <label className="field">
-                    <span className="field__label">Nom complet *</span>
+                    <span className="field__label">{t('Nom complet *')}</span>
                     <input
                         type="text"
                         value={form.data.name}
@@ -113,7 +115,7 @@ export default function QuoteForm({ services }) {
                 </label>
 
                 <label className="field">
-                    <span className="field__label">Pays / indicatif *</span>
+                    <span className="field__label">{t('Pays / indicatif *')}</span>
                     <select
                         value={form.data.country}
                         onChange={(event) => changeCountry(event.target.value)}
@@ -125,12 +127,12 @@ export default function QuoteForm({ services }) {
                             </option>
                         ))}
                     </select>
-                    <span className="field__hint">L’indicatif est ajouté automatiquement au numéro.</span>
+                    <span className="field__hint">{t('L’indicatif est ajouté automatiquement au numéro.')}</span>
                     {error('country')}
                 </label>
 
                 <label className="field">
-                    <span className="field__label">Téléphone / WhatsApp *</span>
+                    <span className="field__label">{t('Téléphone / WhatsApp *')}</span>
                     <input
                         type="tel"
                         value={form.data.phone}
@@ -143,7 +145,7 @@ export default function QuoteForm({ services }) {
                 </label>
 
                 <label className="field">
-                    <span className="field__label">E-mail *</span>
+                    <span className="field__label">{t('E-mail *')}</span>
                     <input
                         type="email"
                         value={form.data.email}
@@ -156,7 +158,7 @@ export default function QuoteForm({ services }) {
                 </label>
 
                 <label className="field">
-                    <span className="field__label">Service souhaité *</span>
+                    <span className="field__label">{t('Service souhaité *')}</span>
                     <select
                         value={form.data.service}
                         onChange={(event) => form.setData('service', event.target.value)}
@@ -172,7 +174,7 @@ export default function QuoteForm({ services }) {
                 </label>
 
                 <label className="field">
-                    <span className="field__label">Budget envisagé</span>
+                    <span className="field__label">{t('Budget envisagé')}</span>
                     <select
                         value={budgetChoice}
                         onChange={(event) => {
@@ -183,7 +185,7 @@ export default function QuoteForm({ services }) {
                     >
                         {budgets.map((budget) => (
                             <option key={budget.value} value={budget.value}>
-                                {budget.label}
+                                {t(budget.label)}
                             </option>
                         ))}
                     </select>
@@ -192,7 +194,7 @@ export default function QuoteForm({ services }) {
 
                 {budgetChoice === 'other' ? (
                     <label className="field field--full">
-                        <span className="field__label">Votre budget en FCFA</span>
+                        <span className="field__label">{t('Votre budget en FCFA')}</span>
                         <input
                             type="text"
                             inputMode="numeric"
@@ -202,13 +204,13 @@ export default function QuoteForm({ services }) {
                             }
                             placeholder="Ex : 250000"
                         />
-                        <span className="field__hint">Montant en FCFA, chiffres seulement.</span>
+                        <span className="field__hint">{t('Montant en FCFA, chiffres seulement.')}</span>
                         {error('budget')}
                     </label>
                 ) : null}
 
                 <label className="field field--full">
-                    <span className="field__label">Votre projet *</span>
+                    <span className="field__label">{t('Votre projet *')}</span>
                     <textarea
                         rows="5"
                         value={form.data.message}
@@ -251,16 +253,16 @@ export default function QuoteForm({ services }) {
                 <button type="submit" className="btn btn--primary" disabled={form.processing}>
                     {form.processing ? (
                         <>
-                            <i className="ti ti-loader-2 spin" aria-hidden="true" /> Envoi…
+                            <i className="ti ti-loader-2 spin" aria-hidden="true" /> {t('Envoi…')}
                         </>
                     ) : (
                         <>
-                            Envoyer ma demande <i className="ti ti-send" aria-hidden="true" />
+                            {t('Envoyer ma demande')} <i className="ti ti-send" aria-hidden="true" />
                         </>
                     )}
                 </button>
                 <p className="quoteForm__note">
-                    Réponse sous 24 à 48 h. Aucune donnée n’est revendue ni partagée.
+                    {t('Réponse sous 24 à 48 h. Aucune donnée n’est revendue ni partagée.')}
                 </p>
             </div>
         </form>

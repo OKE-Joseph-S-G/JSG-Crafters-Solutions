@@ -76,6 +76,25 @@ class QuoteRequestTest extends TestCase
         $response->assertStatus(422);
     }
 
+    public function test_quote_locale_is_stored(): void
+    {
+        Mail::fake();
+
+        $this->post('/devis', [
+            'name' => 'John Test',
+            'phone' => '+44 20 7946 0958',
+            'country' => 'GB',
+            'locale' => 'en',
+            'email' => 'john@example.com',
+            'service' => 'Site vitrine',
+            'message' => 'I would like a website for my business.',
+            'consent' => true,
+            'started_at' => now()->subSeconds(10)->timestamp,
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('quote_requests', ['locale' => 'en', 'country' => 'GB']);
+    }
+
     public function test_admin_can_delete_a_quote_request(): void
     {
         $admin = \App\Models\User::factory()->create(['is_admin' => true]);

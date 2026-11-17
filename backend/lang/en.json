@@ -1,0 +1,16 @@
+{
+    "Le nom ne doit contenir que des lettres, espaces, tirets ou apostrophes.": "The name may only contain letters, spaces, hyphens or apostrophes.",
+    "Indiquez votre nom complet (2 caractères minimum).": "Please enter your full name (at least 2 characters).",
+    "Le numéro de téléphone est obligatoire.": "The phone number is required.",
+    "Numéro invalide pour le pays choisi. Vérifiez l’indicatif et le nombre de chiffres.": "Invalid number for the selected country. Check the dial code and the number of digits.",
+    "Sélectionnez le pays du numéro.": "Select the country of the phone number.",
+    "Ce pays n’est pas pris en charge.": "This country is not supported.",
+    "L’adresse e-mail est obligatoire pour vous répondre.": "An email address is required so we can reply to you.",
+    "Cette adresse e-mail n’est pas valide.": "This email address is not valid.",
+    "Merci de confirmer que vos informations peuvent être utilisées pour vous répondre.": "Please confirm that your information may be used to reply to you.",
+    "Décrivez votre projet en quelques mots (10 caractères minimum).": "Please describe your project in a few words (at least 10 characters).",
+    "Votre demande a bien été envoyée. Je vous réponds sous 24 à 48 h.": "Your request has been sent. I will reply within 24 to 48 hours.",
+    "Votre demande a été enregistrée, mais l'e-mail de notification n'a pas pu partir. Je la verrai dans mon espace admin.": "Your request has been saved, but the notification email could not be sent. I will see it in my admin area.",
+    "Merci de patienter quelques secondes avant de valider.": "Please wait a few seconds before submitting.",
+    "Requête invalide.": "Invalid request."
+}

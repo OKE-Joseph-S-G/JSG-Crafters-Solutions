@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, usePage } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import PublicLayout from '../Layouts/PublicLayout';
+import LocalizedLink from '../Components/LocalizedLink';
 import SectionHead from '../Components/SectionHead';
 import ServiceCard from '../Components/ServiceCard';
 import ProjectCard from '../Components/ProjectCard';
@@ -8,6 +9,7 @@ import FaqAccordion from '../Components/FaqAccordion';
 import QuoteForm from '../Components/QuoteForm';
 import Testimonials from '../Components/Testimonials';
 import { whatsappLink } from '../lib/contact';
+import { useT } from '../lib/i18n';
 
 const HERO_WORDS = ['Sites vitrines', 'Applications web', 'Boutiques en ligne', 'Interfaces sur mesure'];
 
@@ -436,6 +438,7 @@ export default function Home({
     skills,
 }) {
     const { site } = usePage().props;
+    const t = useT();
     const typed = useTypewriter(HERO_WORDS);
     const featured = projects.slice(0, 6);
     const verifiedProjects = projects.filter((project) => project.demo_url || project.github_url).length;
@@ -460,19 +463,19 @@ export default function Home({
                             <div className="availabilityBadge">
                                 <span className="availabilityBadge__main">
                                     <span className="availabilityBadge__dot" aria-hidden="true" />
-                                    <span>{site.availability_text}</span>
+                                    <span>{t(site.availability_text)}</span>
                                 </span>
                                 {site.booking_url ? (
                                     <a href={site.booking_url} target="_blank" rel="noopener noreferrer">
-                                        Réserver
+                                        {t('Réserver')}
                                     </a>
                                 ) : null}
                             </div>
                         ) : null}
-                        <div className="hero__eyebrow">{site.hero_eyebrow}</div>
+                        <div className="hero__eyebrow">{t(site.hero_eyebrow)}</div>
                         <h1>
-                            Une architecture numérique
-                            <em> pensée pour durer.</em>
+                            {t('Une architecture numérique')}
+                            <em>{t(' pensée pour durer.')}</em>
                         </h1>
 
                         <p className="heroTyped">
@@ -486,12 +489,12 @@ export default function Home({
                             </span>
                         </p>
 
-                        <p className="lead">{site.hero_lead}</p>
+                        <p className="lead">{t(site.hero_lead)}</p>
 
                         <div className="hero__cta">
-                            <Link href="/#contact" className="btn btn--primary">
-                                Démarrer un projet <i className="ti ti-arrow-up-right" aria-hidden="true" />
-                            </Link>
+                            <LocalizedLink href="/#contact" className="btn btn--primary">
+                                {t('Démarrer un projet')} <i className="ti ti-arrow-up-right" aria-hidden="true" />
+                            </LocalizedLink>
                             {site.booking_url ? (
                                 <a
                                     href={site.booking_url}
@@ -499,13 +502,13 @@ export default function Home({
                                     rel="noopener noreferrer"
                                     className="btn btn--ghost"
                                 >
-                                    Réserver un appel de 15 min
+                                    {t('Réserver un appel de 15 min')}
                                     <i className="ti ti-calendar-event" aria-hidden="true" />
                                 </a>
                             ) : null}
-                            <Link href="/projets" className="btn btn--link">
-                                Voir les réalisations <i className="ti ti-arrow-right" aria-hidden="true" />
-                            </Link>
+                            <LocalizedLink href="/projets" className="btn btn--link">
+                                {t('Voir les réalisations')} <i className="ti ti-arrow-right" aria-hidden="true" />
+                            </LocalizedLink>
                         </div>
 
                         <div className="hero__badges">
@@ -708,9 +711,9 @@ export default function Home({
                             title="Des projets qui parlent d’eux-mêmes."
                             subtitle="Applications de gestion, plateformes web et applications mobiles, documentées avec leurs objectifs et leurs résultats."
                         />
-                        <Link href="/projets" className="btn btn--ghost sectionHeadRow__cta">
-                            Tous les projets <i className="ti ti-arrow-right" aria-hidden="true" />
-                        </Link>
+                        <LocalizedLink href="/projets" className="btn btn--ghost sectionHeadRow__cta">
+                            {t('Tous les projets')} <i className="ti ti-arrow-right" aria-hidden="true" />
+                        </LocalizedLink>
                     </div>
 
                     <div className="projectGrid">
@@ -757,9 +760,9 @@ export default function Home({
                                 </article>
                             ))}
                         </div>
-                        <Link href="/parcours" className="btn btn--link">
+                        <LocalizedLink href="/parcours" className="btn btn--link">
                             Voir le parcours complet <i className="ti ti-arrow-right" aria-hidden="true" />
-                        </Link>
+                        </LocalizedLink>
                     </div>
 
                     <div className="journeyTeaser__col">

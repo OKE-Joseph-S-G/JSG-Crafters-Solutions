@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import PublicLayout from '../Layouts/PublicLayout';
 import ContactCta from '../Components/ContactCta';
 import { useTimelineDraw } from '../lib/useTimelineDraw';
+import { useT } from '../lib/i18n';
 
 function groupSkills(skills) {
     return skills.reduce((groups, skill) => {
@@ -14,6 +15,7 @@ function groupSkills(skills) {
 export default function Cv({ experiences, educations, skills, projects }) {
     const { site } = usePage().props;
     const groups = groupSkills(skills);
+    const t = useT();
     useTimelineDraw();
 
     const highlights = [
@@ -51,17 +53,16 @@ export default function Cv({ experiences, educations, skills, projects }) {
                         <div className="availabilityBadge">
                             <span className="availabilityBadge__main">
                                 <span className="availabilityBadge__dot" aria-hidden="true" />
-                                <span>{site.availability_text}</span>
+                                <span>{t(site.availability_text)}</span>
                             </span>
                         </div>
-                        <div className="hero__eyebrow">Curriculum vitae</div>
+                        <div className="hero__eyebrow">{t('Curriculum vitae')}</div>
                         <h1>
-                            Un CV vivant,
-                            <em> pas une pièce jointe oubliée.</em>
+                            {t('Un CV vivant,')}
+                            <em>{t(' pas une pièce jointe oubliée.')}</em>
                         </h1>
                         <p className="lead">
-                            Développeur Full Stack — web, mobile et DevOps. Cette page résume l’essentiel ; le PDF
-                            reste la version imprimable, mise à jour depuis l’administration.
+                            {t('Développeur Full Stack — web, mobile et DevOps. Cette page résume l’essentiel ; le PDF reste la version imprimable, mise à jour depuis l’administration.')}
                         </p>
 
                         <div className="cvMeta">
@@ -69,10 +70,10 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                 <i className="ti ti-map-pin" aria-hidden="true" /> {site.location}
                             </span>
                             <span>
-                                <i className="ti ti-clock-hour-4" aria-hidden="true" /> Réponse sous 24 h ouvrées
+                                <i className="ti ti-clock-hour-4" aria-hidden="true" /> {t('Réponse sous 24 h ouvrées')}
                             </span>
                             <span>
-                                <i className="ti ti-briefcase" aria-hidden="true" /> Ouvert aux missions
+                                <i className="ti ti-briefcase" aria-hidden="true" /> {t('Ouvert aux missions')}
                             </span>
                         </div>
 
@@ -84,7 +85,7 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                         className="btn btn--primary"
                                         download
                                     >
-                                        Télécharger le PDF
+                                        {t('Télécharger le PDF')}
                                         <i className="ti ti-download" aria-hidden="true" />
                                     </a>
                                     <a
@@ -93,13 +94,13 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                         rel="noopener noreferrer"
                                         className="btn btn--ghost"
                                     >
-                                        Ouvrir dans un onglet
+                                        {t('Ouvrir dans un onglet')}
                                         <i className="ti ti-external-link" aria-hidden="true" />
                                     </a>
                                 </>
                             ) : (
                                 <Link href="/#contact" className="btn btn--primary">
-                                    Demander le CV
+                                    {t('Demander le CV')}
                                     <i className="ti ti-mail" aria-hidden="true" />
                                 </Link>
                             )}
@@ -110,7 +111,7 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                     rel="noopener noreferrer"
                                     className="btn btn--link"
                                 >
-                                    Réserver un appel de 15 min
+                                    {t('Réserver un appel de 15 min')}
                                     <i className="ti ti-calendar-event" aria-hidden="true" />
                                 </a>
                             ) : null}
@@ -122,7 +123,7 @@ export default function Cv({ experiences, educations, skills, projects }) {
                             <span className="cvPreview__dot" aria-hidden="true" />
                             <span className="cvPreview__dot" aria-hidden="true" />
                             <span className="cvPreview__dot" aria-hidden="true" />
-                            <span className="cvPreview__label">CV — aperçu PDF</span>
+                            <span className="cvPreview__label">{t('CV — aperçu PDF')}</span>
                         </div>
                         {site.cv_url ? (
                             <a
@@ -134,11 +135,11 @@ export default function Cv({ experiences, educations, skills, projects }) {
                             >
                                 <img
                                     src="/documents/cv-preview.png"
-                                    alt="Aperçu de la première page du CV de Gbènakpon Sèkloka Joseph OKE"
+                                    alt={t('Aperçu de la première page du CV de Gbènakpon Sèkloka Joseph OKE')}
                                 />
                                 <span className="cvPreview__open">
                                     <i className="ti ti-external-link" aria-hidden="true" />
-                                    Ouvrir le PDF
+                                    {t('Ouvrir le PDF')}
                                 </span>
                             </a>
                         ) : (
@@ -157,8 +158,8 @@ export default function Cv({ experiences, educations, skills, projects }) {
             <section className="section">
                 <div className="container">
                     <div className="sectionHead">
-                        <div className="hero__eyebrow">Points clés</div>
-                        <h2>Ce que j’apporte à une équipe ou à un projet.</h2>
+                        <div className="hero__eyebrow">{t('Points clés')}</div>
+                        <h2>{t('Ce que j’apporte à une équipe ou à un projet.')}</h2>
                     </div>
                     <div className="cvHighlights">
                         {highlights.map((item) => (
@@ -177,8 +178,8 @@ export default function Cv({ experiences, educations, skills, projects }) {
             <section className="section section--alt">
                 <div className="container cvGrid">
                     <div>
-                        <div className="hero__eyebrow">Expérience</div>
-                        <h2>Un parcours nourri par la pratique.</h2>
+                        <div className="hero__eyebrow">{t('Expériences')}</div>
+                        <h2>{t('Un parcours nourri par la pratique.')}</h2>
                         <div className="timeline cvTimeline">
                             {experiences.map((experience) => (
                                 <article className="timelineItem" key={experience.id}>
@@ -194,8 +195,8 @@ export default function Cv({ experiences, educations, skills, projects }) {
                     </div>
 
                     <div>
-                        <div className="hero__eyebrow">Formation</div>
-                        <h2>Apprendre en continu, livrer avec rigueur.</h2>
+                        <div className="hero__eyebrow">{t('Formation')}</div>
+                        <h2>{t('Apprendre en continu, livrer avec rigueur.')}</h2>
                         <div className="cvEducation">
                             {educations.map((education) => (
                                 <article className="cvEducation__item" key={education.id}>
@@ -213,8 +214,8 @@ export default function Cv({ experiences, educations, skills, projects }) {
             <section className="section">
                 <div className="container">
                     <div className="sectionHead">
-                        <div className="hero__eyebrow">Compétences</div>
-                        <h2>Des outils maîtrisés, choisis avec raison.</h2>
+                        <div className="hero__eyebrow">{t('Compétences')}</div>
+                        <h2>{t('Des outils maîtrisés, choisis avec raison.')}</h2>
                         <p className="section__subtitle">
                             Les niveaux indiqués sont volontairement nuancés : « expert » signifie une pratique
                             quotidienne, « amateur » un usage ponctuel et honnête.
@@ -247,7 +248,7 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                 <h2>Des projets concrets, documentés.</h2>
                             </div>
                             <Link href="/projets" className="btn btn--ghost sectionHeadRow__cta">
-                                Tous les projets <i className="ti ti-arrow-right" aria-hidden="true" />
+                                {t('Tous les projets')} <i className="ti ti-arrow-right" aria-hidden="true" />
                             </Link>
                         </div>
 

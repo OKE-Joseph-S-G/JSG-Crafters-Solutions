@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import PublicLayout from '../Layouts/PublicLayout';
 import { useTimelineDraw } from '../lib/useTimelineDraw';
+import { useT } from '../lib/i18n';
 
 const languages = [
     { name: 'Français', level: 'Courant' },
@@ -11,24 +12,23 @@ const languages = [
 
 export default function Journey({ experiences, educations, skills }) {
     const { site } = usePage().props;
+    const t = useT();
     useTimelineDraw();
 
     return (
         <PublicLayout
-            title="Parcours"
-            description="Parcours professionnel, formation et compétences de Gbènakpon Sèkloka Joseph OKE, développeur Full Stack."
+            title={t('Parcours')}
+            description={t('Parcours professionnel, formation et compétences de Gbènakpon Sèkloka Joseph OKE, développeur Full Stack.')}
         >
             <section className="pageHero">
                 <div className="container">
-                    <div className="hero__eyebrow">Parcours</div>
+                    <div className="hero__eyebrow">{t('Parcours')}</div>
                     <h1>
-                        Développeur Full Stack,
-                        <em> orienté qualité et clarté.</em>
+                        {t('Développeur Full Stack,')}
+                        <em>{t(' orienté qualité et clarté.')}</em>
                     </h1>
                     <p className="lead">
-                        Plus de trois ans de pratique entre développement web, applications mobiles, DevOps et
-                        audits de sécurité. Une formation continue, des projets concrets et une même exigence :
-                        livrer vite, proprement, et sans mauvaise surprise en production.
+                        {t('Plus de trois ans de pratique entre développement web, applications mobiles, DevOps et audits de sécurité. Une formation continue, des projets concrets et une même exigence : livrer vite, proprement, et sans mauvaise surprise en production.')}
                     </p>
 
                     <div className="journeyStats">
@@ -67,8 +67,8 @@ export default function Journey({ experiences, educations, skills }) {
             <section className="section section--alt">
                 <div className="container journeyGrid">
                     <div className="journeyBlock">
-                        <div className="hero__eyebrow">Expériences</div>
-                        <h2>Ce que j’ai construit.</h2>
+                        <div className="hero__eyebrow">{t('Expériences')}</div>
+                        <h2>{t('Ce que j’ai construit.')}</h2>
                         <div className="timeline">
                             {experiences.map((experience) => (
                                 <article className="timelineItem reveal" key={experience.id}>
@@ -88,8 +88,8 @@ export default function Journey({ experiences, educations, skills }) {
                     </div>
 
                     <div className="journeyBlock">
-                        <div className="hero__eyebrow">Formation</div>
-                        <h2>Ce que j’ai appris.</h2>
+                        <div className="hero__eyebrow">{t('Formation')}</div>
+                        <h2>{t('Ce que j’ai appris.')}</h2>
                         <div className="timeline">
                             {educations.map((education) => (
                                 <article className="timelineItem reveal" key={education.id}>
@@ -108,8 +108,8 @@ export default function Journey({ experiences, educations, skills }) {
 
             <section className="section">
                 <div className="container">
-                    <div className="hero__eyebrow">Compétences</div>
-                    <h2>Une boîte à outils choisie avec raison.</h2>
+                    <div className="hero__eyebrow">{t('Compétences')}</div>
+                    <h2>{t('Une boîte à outils choisie avec raison.')}</h2>
 
                     <div className="skillBoard">
                         {Object.entries(skills).map(([category, items]) => (

@@ -5,6 +5,7 @@ import Footer from '../Components/Footer';
 import WhatsAppButton from '../Components/WhatsAppButton';
 import FlashMessages from '../Components/FlashMessages';
 import { useScrollProgress, useButtonHalo } from '../lib/useUiEffects';
+import { localizedPath, translator } from '../lib/i18n';
 
 function useReveal() {
     const { url } = usePage();
@@ -55,6 +56,8 @@ function useReveal() {
 export default function PublicLayout({ children, title, description, image, type = 'website' }) {
     const { site, auth } = usePage().props;
     const { url } = usePage();
+    const t = translator(usePage().props.locale);
+    const locale = usePage().props.locale;
     useReveal();
     useScrollProgress();
     useButtonHalo();
@@ -62,6 +65,10 @@ export default function PublicLayout({ children, title, description, image, type
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
     const path = (url || '/').split('?')[0] || '/';
     const canonical = `${origin}${path}`;
+    const frPath = localizedPath(path, 'fr');
+    const enPath = localizedPath(path, 'en');
+    const translatedTitle = title ? t(title) : site.seo_title;
+    const translatedDescription = description ? t(description) : site.seo_description;
     const rawImage = image || site.about_image || '/images/about_me.jpg';
     const socialImage = /^https?:\/\//.test(rawImage)
         ? rawImage
@@ -72,20 +79,23 @@ export default function PublicLayout({ children, title, description, image, type
             <div className="scrollProgress" aria-hidden="true" />
 
             <Head>
-                <title>{title ? `${title} — ${site.brand_name}` : site.seo_title}</title>
-                <meta head-key="description" name="description" content={description || site.seo_description} />
+                <title>{translatedTitle === site.seo_title ? translatedTitle : `${translatedTitle} — ${site.brand_name}`}</title>
+                <meta head-key="description" name="description" content={translatedDescription} />
                 <link head-key="canonical" rel="canonical" href={canonical} />
-                <meta head-key="og:title" property="og:title" content={title || site.seo_title} />
-                <meta head-key="og:description" property="og:description" content={description || site.seo_description} />
+                <link rel="alternate" hreflang="fr" href={`${origin}${frPath}`} />
+                <link rel="alternate" hreflang="en" href={`${origin}${enPath}`} />
+                <link rel="alternate" hreflang="x-default" href={`${origin}${frPath}`} />
+                <meta head-key="og:title" property="og:title" content={translatedTitle} />
+                <meta head-key="og:description" property="og:description" content={translatedDescription} />
                 <meta head-key="og:type" property="og:type" content={type} />
                 <meta head-key="og:url" property="og:url" content={canonical} />
                 <meta head-key="og:site_name" property="og:site_name" content={site.brand_name} />
-                <meta head-key="og:locale" property="og:locale" content="fr_FR" />
+                <meta head-key="og:locale" property="og:locale" content={locale === 'en' ? 'en_US' : 'fr_FR'} />
                 <meta head-key="og:image" property="og:image" content={socialImage} />
                 <meta head-key="og:image:alt" property="og:image:alt" content={`${site.creator_name} — ${site.brand_name}`} />
                 <meta head-key="twitter:card" name="twitter:card" content="summary_large_image" />
-                <meta head-key="twitter:title" name="twitter:title" content={title || site.seo_title} />
-                <meta head-key="twitter:description" name="twitter:description" content={description || site.seo_description} />
+                <meta head-key="twitter:title" name="twitter:title" content={translatedTitle} />
+                <meta head-key="twitter:description" name="twitter:description" content={translatedDescription} />
                 <meta head-key="twitter:image" name="twitter:image" content={socialImage} />
             </Head>
 

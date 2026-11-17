@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-    'name', 'phone', 'country', 'email', 'service', 'budget', 'message', 'status',
+    'name', 'phone', 'country', 'locale', 'email', 'service', 'budget', 'message', 'status',
     'admin_note', 'ip', 'user_agent', 'replied_at',
 ])]
 class QuoteRequest extends Model
@@ -19,7 +19,7 @@ class QuoteRequest extends Model
         'archived' => 'Archivé',
     ];
 
-    protected $appends = ['status_label', 'budget_label', 'country_label'];
+    protected $appends = ['status_label', 'budget_label', 'country_label', 'locale_label'];
 
     protected function casts(): array
     {
@@ -62,5 +62,15 @@ class QuoteRequest extends Model
     public function getCountryLabelAttribute(): string
     {
         return $this->countryLabel();
+    }
+
+    public function localeLabel(): string
+    {
+        return $this->locale === 'en' ? 'English' : 'Français';
+    }
+
+    public function getLocaleLabelAttribute(): string
+    {
+        return $this->localeLabel();
     }
 }

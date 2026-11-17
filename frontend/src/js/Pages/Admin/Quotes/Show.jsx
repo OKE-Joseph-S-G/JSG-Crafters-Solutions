@@ -5,6 +5,15 @@ import AdminModal from '../../../Components/Admin/AdminModal';
 
 export default function QuoteShow({ quote, statuses }) {
     const [confirmDelete, setConfirmDelete] = useState(false);
+    const isEnglish = quote.locale === 'en';
+
+    const replySubject = isEnglish
+        ? `Your quote request — ${quote.service}`
+        : `Votre demande de devis — ${quote.service}`;
+
+    const replyBody = isEnglish
+        ? `Hello ${quote.name},\n\nThank you for your message. I have reviewed your ${quote.service.toLowerCase()} project.\n\nCould you confirm a few details:\n- the exact scope expected;\n- your timeline;\n- the essential features.\n\nI can then send you a detailed proposal.\n\nKind regards,\nGbènakpon Sèkloka Joseph OKE\nFounder of JSG Crafters Solutions`
+        : `Bonjour ${quote.name},\n\nMerci pour votre message. J’ai bien pris connaissance de votre projet de ${quote.service.toLowerCase()}.\n\nPouvez-vous me confirmer quelques éléments :\n- le périmètre exact attendu ;\n- vos délais ;\n- les fonctionnalités indispensables.\n\nJe pourrai ainsi vous transmettre une proposition détaillée.\n\nBien cordialement,\nGbènakpon Sèkloka Joseph OKE\nCréateur de JSG Crafters Solutions`;
 
     const statusForm = useForm({
         status: quote.status,
@@ -12,8 +21,8 @@ export default function QuoteShow({ quote, statuses }) {
     });
 
     const replyForm = useForm({
-        subject: `Votre demande de devis — ${quote.service}`,
-        body: `Bonjour ${quote.name},\n\nMerci pour votre message. J’ai bien pris connaissance de votre projet de ${quote.service.toLowerCase()}.\n\nPouvez-vous me confirmer quelques éléments :\n- le périmètre exact attendu ;\n- vos délais ;\n- les fonctionnalités indispensables.\n\nJe pourrai ainsi vous transmettre une proposition détaillée.\n\nBien cordialement,\nGbènakpon Sèkloka Joseph OKE\nCréateur de JSG Crafters Solutions`,
+        subject: replySubject,
+        body: replyBody,
     });
 
     function saveStatus(event) {
@@ -60,6 +69,7 @@ export default function QuoteShow({ quote, statuses }) {
                                 <p>{quote.service} · {quote.budget_label}</p>
                             </div>
                             <span className={`badge badge--${quote.status}`}>{quote.status_label}</span>
+                            <span className="badge badge--featured">{quote.locale_label}</span>
                         </header>
 
                         <div className="detailGrid">
@@ -103,6 +113,12 @@ export default function QuoteShow({ quote, statuses }) {
                             <div>
                                 <h2>Répondre au client</h2>
                                 <p>La réponse est envoyée par e-mail et archivée dans cette demande.</p>
+                                {isEnglish ? (
+                                    <p className="field__hint">
+                                        Client anglophone : le modèle de réponse est en anglais. Vérifiez le texte avant
+                                        d’envoyer.
+                                    </p>
+                                ) : null}
                             </div>
                         </header>
 

@@ -3,6 +3,7 @@ import PublicLayout from '../../Layouts/PublicLayout';
 import ProjectCard from '../../Components/ProjectCard';
 import ContactCta from '../../Components/ContactCta';
 import { projectCategories } from '../../lib/projectCategories';
+import { useT } from '../../lib/i18n';
 
 const filters = [
     { value: 'all', label: 'Tous les projets' },
@@ -11,6 +12,7 @@ const filters = [
 
 export default function ProjectsIndex({ projects }) {
     const [filter, setFilter] = useState('all');
+    const t = useT();
 
     const visible = useMemo(
         () => (filter === 'all' ? projects : projects.filter((project) => project.category === filter)),
@@ -19,19 +21,18 @@ export default function ProjectsIndex({ projects }) {
 
     return (
         <PublicLayout
-            title="Projets"
-            description="Études de cas : plateformes web, systèmes de gestion, applications mobiles et outils desktop réalisés par Gbènakpon Sèkloka Joseph OKE."
+            title={t('Projets')}
+            description={t('Études de cas : plateformes web, systèmes de gestion, applications mobiles et outils desktop réalisés par Gbènakpon Sèkloka Joseph OKE.')}
         >
             <section className="pageHero">
                 <div className="container">
-                    <div className="hero__eyebrow">Réalisations</div>
+                    <div className="hero__eyebrow">{t('Réalisations')}</div>
                     <h1>
-                        Des projets concrets,
-                        <em> documentés avec honnêteté.</em>
+                        {t('Des projets concrets,')}
+                        <em>{t(' documentés avec honnêteté.')}</em>
                     </h1>
                     <p className="lead">
-                        Chaque étude de cas présente le problème, la solution mise en place et le résultat
-                        observé. Les technologies indiquées sont celles réellement utilisées.
+                        {t('Chaque étude de cas présente le problème, la solution mise en place et le résultat observé. Les technologies indiquées sont celles réellement utilisées.')}
                     </p>
 
                     <div className="filterBar" role="group" aria-label="Filtrer les projets">
@@ -43,7 +44,7 @@ export default function ProjectsIndex({ projects }) {
                                 aria-pressed={filter === item.value}
                                 onClick={() => setFilter(item.value)}
                             >
-                                {item.label}
+                                {t(item.label)}
                                 <span>
                                     {item.value === 'all'
                                         ? projects.length
@@ -64,7 +65,7 @@ export default function ProjectsIndex({ projects }) {
                             ))}
                         </div>
                     ) : (
-                        <p className="emptyState">Aucun projet dans cette catégorie pour le moment.</p>
+                        <p className="emptyState">{t('Aucun projet dans cette catégorie pour le moment.')}</p>
                     )}
 
                     <ContactCta

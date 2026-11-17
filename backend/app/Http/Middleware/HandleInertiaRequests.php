@@ -31,6 +31,7 @@ class HandleInertiaRequests extends Middleware
                 'error' => fn () => $request->session()->get('error'),
             ],
             'site' => fn () => SiteSettings::all(),
+            'locale' => fn () => app()->getLocale(),
             'notifications' => function () use ($request) {
                 if (! $request->user()?->is_admin) {
                     return null;
