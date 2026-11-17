@@ -11,7 +11,7 @@ class ContentTranslator
         'experience' => ['role', 'company', 'description'],
         'education' => ['degree', 'school', 'description'],
         'skill' => ['category', 'level'],
-        'service' => ['name', 'description', 'price_label', 'tagline'],
+        'service' => ['name', 'description', 'price_label', 'tagline', 'features'],
         'faq' => ['question', 'answer'],
         'step' => ['title', 'description'],
         'testimonial' => ['role', 'company', 'quote'],
@@ -40,7 +40,13 @@ class ContentTranslator
         $data = is_array($model) ? $model : $model->toArray();
 
         foreach (self::FIELDS[$type] ?? [] as $field) {
-            if (array_key_exists($field, $data)) {
+            if (! array_key_exists($field, $data)) {
+                continue;
+            }
+
+            if (is_array($data[$field])) {
+                $data[$field] = array_map(fn ($item) => is_string($item) ? self::text($item) : $item, $data[$field]);
+            } else {
                 $data[$field] = self::text($data[$field]);
             }
         }
