@@ -49,8 +49,10 @@ export default function Cv({ experiences, educations, skills, projects }) {
                 <div className="container cvHero__grid">
                     <div className="cvHero__content">
                         <div className="availabilityBadge">
-                            <span className="availabilityBadge__dot" aria-hidden="true" />
-                            <span>{site.availability_text}</span>
+                            <span className="availabilityBadge__main">
+                                <span className="availabilityBadge__dot" aria-hidden="true" />
+                                <span>{site.availability_text}</span>
+                            </span>
                         </div>
                         <div className="hero__eyebrow">Curriculum vitae</div>
                         <h1>
@@ -123,11 +125,22 @@ export default function Cv({ experiences, educations, skills, projects }) {
                             <span className="cvPreview__label">CV — aperçu PDF</span>
                         </div>
                         {site.cv_url ? (
-                            <iframe
-                                src={`${site.cv_url}#view=FitH`}
-                                title="Aperçu du CV de Gbènakpon Sèkloka Joseph OKE"
-                                loading="lazy"
-                            />
+                            <a
+                                href={site.cv_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="cvPreview__link"
+                                aria-label="Ouvrir le CV en PDF"
+                            >
+                                <img
+                                    src="/documents/cv-preview.png"
+                                    alt="Aperçu de la première page du CV de Gbènakpon Sèkloka Joseph OKE"
+                                />
+                                <span className="cvPreview__open">
+                                    <i className="ti ti-external-link" aria-hidden="true" />
+                                    Ouvrir le PDF
+                                </span>
+                            </a>
                         ) : (
                             <div className="cvPreview__empty">
                                 <i className="ti ti-file-off" aria-hidden="true" />

@@ -458,8 +458,10 @@ export default function Home({
                     <div className="hero__content">
                         {site.availability_text ? (
                             <div className="availabilityBadge">
-                                <span className="availabilityBadge__dot" aria-hidden="true" />
-                                <span>{site.availability_text}</span>
+                                <span className="availabilityBadge__main">
+                                    <span className="availabilityBadge__dot" aria-hidden="true" />
+                                    <span>{site.availability_text}</span>
+                                </span>
                                 {site.booking_url ? (
                                     <a href={site.booking_url} target="_blank" rel="noopener noreferrer">
                                         Réserver

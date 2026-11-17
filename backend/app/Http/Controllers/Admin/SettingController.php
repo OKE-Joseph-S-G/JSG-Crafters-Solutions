@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\Process\Process;
+use Throwable;
 
 class SettingController extends Controller
 {
@@ -159,11 +161,39 @@ class SettingController extends Controller
 
         Setting::put('cv_url', $url ?? '');
 
+        self::refreshCvPreview($url);
+
         $oldPath = self::diskPath($previous);
         $newPath = self::diskPath($url);
 
         if ($oldPath !== null && $oldPath !== $newPath) {
             Storage::disk('public')->delete($oldPath);
+        }
+    }
+
+    /**
+     * Régénère l'aperçu PNG du CV quand un nouveau PDF stocké est configuré.
+     * Sans pdftoppm (développement local), l'aperçu existant est conservé.
+     */
+    private static function refreshCvPreview(?string $url): void
+    {
+        $diskPath = self::diskPath($url);
+        $directory = public_path('documents');
+
+        if (! $diskPath || ! is_dir($directory) || PHP_OS_FAMILY === 'Windows') {
+            return;
+        }
+
+        try {
+            $process = new Process([
+                'pdftoppm', '-f', '1', '-l', '1', '-png', '-r', '90', '-singlefile',
+                Storage::disk('public')->path($diskPath),
+                $directory.'/cv-preview',
+            ]);
+
+            $process->setTimeout(30)->run();
+        } catch (Throwable) {
+            // L'aperçu reste inchangé si l'outil n'est pas disponible.
         }
     }
 
