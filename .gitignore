@@ -14,6 +14,7 @@
 /.zed
 /auth.json
 /frontend/node_modules
+/deploy/
 /frontend/assets/images-originals
 /backend/public/build
 /backend/public/fonts-manifest.dev.json
