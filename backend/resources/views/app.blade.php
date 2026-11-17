@@ -110,18 +110,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont/tabler-icons.min.css">
 
-    <script>
-        (function () {
-            try {
-                var saved = window.localStorage.getItem('jsg-theme');
-                if (saved === 'light' || saved === 'dark') {
-                    document.documentElement.dataset.theme = saved;
-                }
-            } catch (error) {
-                /* no-op */
-            }
-        })();
-    </script>
+    <script src="/theme-init.js"></script>
 
     @vite(['src/css/app.css', 'src/js/app.jsx'])
     @inertiaHead
