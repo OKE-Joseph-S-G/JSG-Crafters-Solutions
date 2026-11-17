@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'accepted' => 'Le champ :attribute doit être accepté.',
+    'array' => 'Le champ :attribute doit être un tableau.',
+    'boolean' => 'La valeur de :attribute doit être vraie ou fausse.',
+    'confirmed' => 'La confirmation du champ :attribute ne correspond pas.',
+    'date' => 'Le champ :attribute n’est pas une date valide.',
+    'email' => 'L’adresse e-mail :attribute n’est pas valide.',
+    'file' => 'Le champ :attribute doit être un fichier.',
+    'image' => 'Le champ :attribute doit être une image.',
+    'in' => 'La valeur sélectionnée pour :attribute n’est pas valide.',
+    'integer' => 'Le champ :attribute doit être un entier.',
+    'max' => [
+        'numeric' => 'La valeur de :attribute ne peut pas dépasser :max.',
+        'file' => 'La taille du fichier :attribute ne peut pas dépasser :max Ko.',
+        'string' => 'Le texte :attribute ne peut pas dépasser :max caractères.',
+        'array' => 'Le champ :attribute ne peut pas contenir plus de :max éléments.',
+    ],
+    'mimes' => 'Le champ :attribute doit être un fichier de type : :values.',
+    'min' => [
+        'numeric' => 'La valeur de :attribute doit être au moins :min.',
+        'string' => 'Le texte :attribute doit contenir au moins :min caractères.',
+        'array' => 'Le champ :attribute doit contenir au moins :min éléments.',
+    ],
+    'numeric' => 'Le champ :attribute doit être un nombre.',
+    'required' => 'Le champ :attribute est obligatoire.',
+    'required_if' => 'Le champ :attribute est obligatoire quand :other vaut :value.',
+    'string' => 'Le champ :attribute doit être du texte.',
+    'unique' => 'La valeur de :attribute est déjà utilisée.',
+    'url' => 'Le champ :attribute n’est pas une URL valide.',
+    'active_url' => 'Le champ :attribute n’est pas une URL valide.',
+
+    'attributes' => [
+        'name' => 'nom complet',
+        'phone' => 'téléphone',
+        'email' => 'adresse e-mail',
+        'service' => 'service souhaité',
+        'budget' => 'budget',
+        'message' => 'description du projet',
+        'consent' => 'autorisation',
+        'title' => 'titre',
+        'quote' => 'citation',
+        'cv_url' => 'lien du CV',
+        'booking_url' => 'lien de réservation',
+    ],
+];

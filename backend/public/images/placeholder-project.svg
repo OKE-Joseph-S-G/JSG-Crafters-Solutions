@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Aperçu du projet indisponible">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111211"/>
+      <stop offset="1" stop-color="#1f221e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8d3a9"/>
+      <stop offset="1" stop-color="#a87c3f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g fill="none" stroke="#2e302e" stroke-width="1">
+    <circle cx="600" cy="400" r="250"/>
+    <circle cx="600" cy="400" r="180"/>
+    <ellipse cx="600" cy="400" rx="250" ry="90"/>
+    <ellipse cx="600" cy="400" rx="250" ry="160"/>
+  </g>
+  <text x="600" y="385" text-anchor="middle" font-family="Georgia, serif" font-size="88" fill="url(#gold)" letter-spacing="6">JSG</text>
+  <text x="600" y="440" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#8f8d84" letter-spacing="6">CRAFTERS</text>
+  <text x="600" y="500" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5f5e58" letter-spacing="4">APERÇU À VENIR</text>
+</svg>
