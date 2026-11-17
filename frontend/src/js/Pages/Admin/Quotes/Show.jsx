@@ -64,6 +64,10 @@ export default function QuoteShow({ quote, statuses }) {
 
                         <div className="detailGrid">
                             <div>
+                                <span>Pays identifié.</span>
+                                <strong>{quote.country_label}</strong>
+                            </div>
+                            <div>
                                 <span>Téléphone / WhatsApp</span>
                                 <a href={`https://wa.me/${quote.phone.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer">
                                     {quote.phone}

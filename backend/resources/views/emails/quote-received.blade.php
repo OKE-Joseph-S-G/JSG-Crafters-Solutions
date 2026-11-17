@@ -27,6 +27,7 @@
         <div class="content">
             <div class="section-title">Client</div>
             <div class="item"><div class="label">Nom</div><div class="value">{{ $quote->name }}</div></div>
+            <div class="item"><div class="label">Pays identifié</div><div class="value">{{ $quote->country_label }}</div></div>
             <div class="item"><div class="label">Téléphone / WhatsApp</div><div class="value">{{ $quote->phone }}</div></div>
             <div class="item"><div class="label">E-mail</div><div class="value">{{ $quote->email ?: 'Non fourni' }}</div></div>
 

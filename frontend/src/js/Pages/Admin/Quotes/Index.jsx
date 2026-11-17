@@ -69,6 +69,7 @@ export default function QuotesIndex({ quotes, filters, statuses }) {
                                 <tr>
                                     <th>#</th>
                                     <th>Client</th>
+                                    <th>Pays</th>
                                     <th>Service</th>
                                     <th>Budget</th>
                                     <th>Reçue</th>
@@ -83,6 +84,9 @@ export default function QuotesIndex({ quotes, filters, statuses }) {
                                         <td>
                                             <strong>{quote.name}</strong>
                                             <span>{quote.email || quote.phone}</span>
+                                        </td>
+                                        <td>
+                                            <span className="badge badge--featured">{quote.country_label}</span>
                                         </td>
                                         <td>{quote.service}</td>
                                         <td>{quote.budget_label}</td>

@@ -25,10 +25,11 @@ class QuoteRequestTest extends TestCase
         $response = $this->post('/devis', [
             'name' => 'Awa Test',
             'phone' => '+229 01 00 00 00 00',
+            'country' => 'BJ',
             'email' => 'awa@example.com',
             'service' => 'Site vitrine',
             'budget' => 150000,
-            'message' => 'Je souhaite un site vitrine pour mon activité.',
+            'message' => 'Je souhaite un site vitrine pour mon activitÃ©.',
             'consent' => true,
             'started_at' => now()->subSeconds(10)->timestamp,
         ]);
@@ -47,6 +48,7 @@ class QuoteRequestTest extends TestCase
         $response = $this->post('/devis', [
             'name' => 'Robot',
             'phone' => '+229 01 00 00 00 00',
+            'country' => 'BJ',
             'service' => 'Site vitrine',
             'message' => 'Achat de backlinks pas chers.',
             'consent' => true,
@@ -63,9 +65,10 @@ class QuoteRequestTest extends TestCase
         $response = $this->post('/devis', [
             'name' => 'Trop Rapide',
             'phone' => '+229 01 00 00 00 00',
+            'country' => 'BJ',
             'email' => 'rapide@example.com',
             'service' => 'Site vitrine',
-            'message' => 'Message envoyé instantanément par un robot.',
+            'message' => 'Message envoyÃ© instantanÃ©ment par un robot.',
             'consent' => true,
             'started_at' => now()->timestamp,
         ]);
@@ -79,9 +82,10 @@ class QuoteRequestTest extends TestCase
         $quote = QuoteRequest::create([
             'name' => 'Awa Test',
             'phone' => '+229 01 59 88 57 34',
+            'country' => 'BJ',
             'email' => 'awa@example.com',
             'service' => 'Site vitrine',
-            'message' => 'Je souhaite un site vitrine pour mon activité.',
+            'message' => 'Je souhaite un site vitrine pour mon activitÃ©.',
         ]);
 
         $this->actingAs($admin)->delete("/admin/quotes/{$quote->id}")
@@ -95,7 +99,7 @@ class QuoteRequestTest extends TestCase
         $base = [
             'email' => 'client@example.com',
             'service' => 'Site vitrine',
-            'message' => 'Je souhaite un site vitrine pour mon activité.',
+            'message' => 'Je souhaite un site vitrine pour mon activitÃ©.',
             'consent' => true,
             'started_at' => now()->subSeconds(10)->timestamp,
         ];
@@ -119,10 +123,11 @@ class QuoteRequestTest extends TestCase
         $this->post('/devis', [
             'name' => 'Awa Test',
             'phone' => '+229 01 59 88 57 34',
+            'country' => 'BJ',
             'email' => 'awa@example.com',
             'service' => 'Site vitrine',
             'budget' => 250000,
-            'message' => 'Je souhaite un site vitrine pour mon activité.',
+            'message' => 'Je souhaite un site vitrine pour mon activitÃ©.',
             'consent' => true,
             'started_at' => now()->subSeconds(10)->timestamp,
         ])->assertRedirect();

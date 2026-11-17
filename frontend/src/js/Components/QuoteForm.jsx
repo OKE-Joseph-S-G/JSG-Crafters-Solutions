@@ -1,5 +1,6 @@
 import { useForm } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
+import { countries, countryByCode, DEFAULT_COUNTRY } from '../lib/countries';
 
 const budgets = [
     { value: '', label: 'Budget non défini' },
@@ -25,7 +26,8 @@ export default function QuoteForm({ services }) {
 
     const form = useForm({
         name: '',
-        phone: '',
+        phone: countryByCode(DEFAULT_COUNTRY).dial + ' ',
+        country: DEFAULT_COUNTRY,
         email: '',
         service: serviceOptions[0] || 'Site vitrine',
         budget: '',
@@ -35,12 +37,27 @@ export default function QuoteForm({ services }) {
         started_at: startedAt,
     });
 
+    function changeCountry(code) {
+        const next = countryByCode(code);
+        const current = countryByCode(form.data.country);
+        let local = form.data.phone.trim();
+
+        if (local.startsWith(current.dial)) {
+            local = local.slice(current.dial.length).trim();
+        }
+
+        form.setData('country', code);
+        form.setData('phone', `${next.dial} ${local}`.trim());
+    }
+
     function submit(event) {
         event.preventDefault();
         form.post('/devis', {
             preserveScroll: true,
             onSuccess: () => {
                 form.reset('name', 'phone', 'email', 'budget', 'message', 'consent');
+                form.setData('country', DEFAULT_COUNTRY);
+                form.setData('phone', countryByCode(DEFAULT_COUNTRY).dial + ' ');
                 setBudgetChoice('');
                 setSucceeded(true);
             },
@@ -96,18 +113,32 @@ export default function QuoteForm({ services }) {
                 </label>
 
                 <label className="field">
+                    <span className="field__label">Pays / indicatif *</span>
+                    <select
+                        value={form.data.country}
+                        onChange={(event) => changeCountry(event.target.value)}
+                        required
+                    >
+                        {countries.map((country) => (
+                            <option key={country.code} value={country.code}>
+                                {country.name} ({country.dial})
+                            </option>
+                        ))}
+                    </select>
+                    <span className="field__hint">L’indicatif est ajouté automatiquement au numéro.</span>
+                    {error('country')}
+                </label>
+
+                <label className="field">
                     <span className="field__label">Téléphone / WhatsApp *</span>
                     <input
                         type="tel"
                         value={form.data.phone}
                         onChange={(event) => form.setData('phone', event.target.value)}
-                        placeholder="+229 01 59 88 57 34"
+                        placeholder={countryByCode(form.data.country).dial + ' 01 59 88 57 34'}
                         autoComplete="tel"
-                        pattern="^(?:\+|00)[0-9 ().\-]{8,20}$"
-                        title="Numéro au format international, ex : +229 01 59 88 57 34"
                         required
                     />
-                    <span className="field__hint">Format international avec indicatif du pays.</span>
                     {error('phone')}
                 </label>
 
