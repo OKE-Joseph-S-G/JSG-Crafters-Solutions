@@ -9,6 +9,10 @@
     @php
         $site = \App\Support\SiteSettings::all();
         $baseUrl = rtrim(url('/'), '/');
+        $currentPath = request()->getPathInfo() ?: '/';
+        $isEn = str_starts_with($currentPath, '/en');
+        $frPath = $isEn ? (substr($currentPath, 3) ?: '/') : $currentPath;
+        $enPath = $isEn ? $currentPath : '/en'.($currentPath === '/' ? '' : $currentPath);
         $socialImage = $site['about_image'] ?: '/images/about_me.jpg';
 
         if (! str_starts_with($socialImage, 'http') && ! str_starts_with($socialImage, '//')) {
@@ -86,6 +90,9 @@
     <meta data-inertia="description" name="description" content="{{ $site['seo_description'] }}">
     <meta name="robots" content="index,follow">
     <link data-inertia="canonical" rel="canonical" href="{{ url()->current() }}">
+    <link data-inertia="alternate-fr" rel="alternate" hreflang="fr" href="{{ $baseUrl.$frPath }}">
+    <link data-inertia="alternate-en" rel="alternate" hreflang="en" href="{{ $baseUrl.$enPath }}">
+    <link data-inertia="alternate-x-default" rel="alternate" hreflang="x-default" href="{{ $baseUrl.$frPath }}">
 
     <meta data-inertia="og:type" property="og:type" content="website">
     <meta data-inertia="og:site_name" property="og:site_name" content="{{ $site['brand_name'] }}">

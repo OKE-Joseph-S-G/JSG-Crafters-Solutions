@@ -82,9 +82,9 @@ export default function PublicLayout({ children, title, description, image, type
                 <title>{translatedTitle === site.seo_title ? translatedTitle : `${translatedTitle} — ${site.brand_name}`}</title>
                 <meta head-key="description" name="description" content={translatedDescription} />
                 <link head-key="canonical" rel="canonical" href={canonical} />
-                <link rel="alternate" hreflang="fr" href={`${origin}${frPath}`} />
-                <link rel="alternate" hreflang="en" href={`${origin}${enPath}`} />
-                <link rel="alternate" hreflang="x-default" href={`${origin}${frPath}`} />
+                <link head-key="alternate-fr" rel="alternate" hreflang="fr" href={`${origin}${frPath}`} />
+                <link head-key="alternate-en" rel="alternate" hreflang="en" href={`${origin}${enPath}`} />
+                <link head-key="alternate-x-default" rel="alternate" hreflang="x-default" href={`${origin}${frPath}`} />
                 <meta head-key="og:title" property="og:title" content={translatedTitle} />
                 <meta head-key="og:description" property="og:description" content={translatedDescription} />
                 <meta head-key="og:type" property="og:type" content={type} />

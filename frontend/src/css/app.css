@@ -5975,20 +5975,10 @@ a.contactList__item:hover {
 /* =========================================================
    MOUVEMENT 2026 — transitions de page, compteurs, frises
    ========================================================= */
+/* La transition de page est désactivée : avec Inertia, elle rejouait à chaque
+   mise à jour de props et faisait clignoter l'interface. */
 .siteMain {
-    animation: pageIn 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-
-@keyframes pageIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
+    animation: none;
 }
 
 .proofCard strong {
