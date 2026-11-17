@@ -7,6 +7,8 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Throwable;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -25,6 +27,13 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Les redirections d'authentification et les erreurs (302, 405, 419…)
+        // sont rendues par le gestionnaire d'exceptions : le middleware web ne
+        // peut pas les atteindre. On leur applique donc les mêmes en-têtes.
+        $exceptions->respond(function (Response $response, Throwable $e, Request $request) {
+            return (new SecurityHeaders())->handle($request, fn () => $response);
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
