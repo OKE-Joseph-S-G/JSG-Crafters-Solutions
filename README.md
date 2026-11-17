@@ -8,6 +8,8 @@ permet de gérer tout le contenu et de répondre aux demandes.
 Design sombre et doré (Playfair Display + Plus Jakarta Sans), animations discrètes, interface
 entièrement responsive.
 
+Dépôt source : https://github.com/OKE-Joseph-S-G/JSG-Crafters-Solutions
+
 ## Structure du projet
 
 Le dépôt est séparé en deux applications :
@@ -35,15 +37,21 @@ backend/    Laravel 13 (routes, contrôleurs, modèles, vues Blade, public/)
 
 ## Fonctionnalités
 
-- **Public** : accueil, projets filtrables (web / mobile / desktop), études de cas détaillées,
-  parcours (expériences, formations, compétences), formulaire de devis, mentions légales,
-  `sitemap.xml`, bouton WhatsApp.
+- **Public** : accueil, CV vivant (`/cv` avec aperçu PDF), projets filtrables (web / mobile / desktop),
+  études de cas détaillées, parcours (expériences, formations, compétences), section « Preuves »,
+  retours de projets en carrousel, formulaire de devis, mentions légales, `sitemap.xml`, badge de
+  disponibilité, réservation d'appel et bouton WhatsApp.
 - **Administration** (`/admin`) : tableau de bord, demandes de devis (statut, réponse par e-mail,
-  export PDF), projets (+ galeries d'images), services & tarifs, parcours & compétences, témoignages,
-  FAQ et réglages du site.
+  export PDF), projets (+ galeries d'images, publication/masquage en un clic), services & tarifs,
+  parcours & compétences, témoignages, FAQ et réglages du site (dont CV, disponibilité et lien de
+  réservation).
+- **Animations** : révélation des éléments au scroll, monogramme JSG, texte « À propos » tapé
+  caractère par caractère, portrait qui se retourne, compteurs, frises dessinées, carrousel de
+  témoignages, transitions de page, barre de progression, halo des boutons. Tout est désactivé ou
+  figé quand `prefers-reduced-motion` est actif.
 - **Sécurité** : authentification admin, middleware dédié, CSRF, limitation de débit, honeypot et
   délai minimum sur le formulaire de devis, validation stricte, en-têtes de sécurité, CSP en
-  production.
+  production. Audit `k6` fourni dans `backend/tests/k6/`.
 
 ## Prérequis
 
@@ -128,8 +136,9 @@ L'administrateur est créé par `AdminUserSeeder` à partir des variables `ADMIN
 - E-mail : valeur de `ADMIN_EMAIL`
 - Mot de passe : valeur de `ADMIN_PASSWORD`
 
-Après la première connexion, **changez le mot de passe** et retirez les identifiants en clair du
-`.env` si le serveur est partagé.
+Le mot de passe ne doit jamais être écrit dans le code : `AdminUserSeeder` lit uniquement
+`ADMIN_EMAIL` / `ADMIN_PASSWORD` depuis `.env` et ignore le seeder si ces variables sont absentes.
+`.env` est ignoré par Git. Après la première connexion, changez le mot de passe depuis **Mon compte**.
 
 ## Contenu et images
 
@@ -138,6 +147,8 @@ Les contenus de démonstration sont fournis par les seeders :
 - `ProjectSeeder` : 18 projets réels (Klèvi, ColLyc, ShopFlow, ABCB, Autoprocure, Campus Connect,
   SIGAM, Arconseil, Maderas & Leñas, HealthTrack, etc.).
 - `ServiceSeeder`, `FaqSeeder`, `ProcessStepSeeder`, `JourneySeeder`, `SettingSeeder`.
+- `TestimonialSeeder` : 4 retours construits à partir des champs « résultat » des projets réels
+  (Klèvi, ColLyc, ShopFlow, ABCB) — aucune citation de client inventée. Remplaçable depuis l'admin.
 
 Les couvertures SVG des projets sans captures sont générées depuis le dossier `backend` :
 
@@ -208,6 +219,19 @@ cd ../frontend
 npm run build
 ```
 
+Audit de sécurité/charge de l'espace admin avec k6 (les identifiants sont lus depuis `backend/.env`) :
+
+```bash
+cd backend
+$env:K6_ADMIN_EMAIL = (Get-Content .env | Where-Object { $_ -match '^ADMIN_EMAIL=' }) -split '=',2 | Select-Object -Last 1
+$env:K6_ADMIN_PASSWORD = (Get-Content .env | Where-Object { $_ -match '^ADMIN_PASSWORD=' }) -split '=',2 | Select-Object -Last 1
+k6 run tests/k6/admin-security.js
+```
+
+Le test vérifie les redirections des invités, l'accès en session, le rejet CSRF (419), les en-têtes
+de sécurité et le verrouillage après plusieurs échecs de connexion (429). Il bloque temporairement
+la connexion depuis l'IP utilisée pendant environ une minute.
+
 ## Structure utile
 
 ```
@@ -221,6 +245,8 @@ backend/app/Http/Controllers/   Contrôleurs publics et admin
 backend/app/Models/             Modèles Eloquent
 backend/app/Support/            Réglages du site (cache + base)
 backend/database/seeders/       Contenus de démonstration
+backend/tests/k6/               Script d'audit k6 de l'espace admin
+backend/lang/fr/                Messages de validation en français
 backend/routes/web.php          Toutes les routes
 backend/public/                 Document root du vhost
 backend/scripts/                Générateur de couvertures SVG
