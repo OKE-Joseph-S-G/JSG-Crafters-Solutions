@@ -5147,7 +5147,7 @@ a.contactList__item:hover {
 
 .availabilityBadge__main {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     flex-wrap: nowrap;
     gap: 9px;
     min-width: 0;
@@ -5164,6 +5164,7 @@ a.contactList__item:hover {
     position: relative;
     width: 8px;
     height: 8px;
+    margin-top: 5px;
     flex: none;
     border-radius: 50%;
     background: #4ade80;
