@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { Link, router } from '@inertiajs/react';
 import AdminLayout from '../../../Layouts/AdminLayout';
+import { categoryLabel } from '../../../lib/projectCategories';
 
 export default function ProjectsIndex({ projects }) {
     const [busyId, setBusyId] = useState(null);
@@ -61,7 +61,7 @@ export default function ProjectsIndex({ projects }) {
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>{project.category === 'mobile' ? 'Mobile' : 'Web'}</td>
+                                        <td>{categoryLabel(project.category)}</td>
                                         <td>{project.year || '—'}</td>
                                         <td>{project.images_count}</td>
                                         <td>{project.sort}</td>

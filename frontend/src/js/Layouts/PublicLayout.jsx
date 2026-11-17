@@ -10,9 +10,10 @@ function useReveal() {
     const { url } = usePage();
 
     useEffect(() => {
-        const elements = Array.from(document.querySelectorAll('.reveal:not(.is-visible)'));
-        if (!('IntersectionObserver' in window) || elements.length === 0) {
-            elements.forEach((el) => el.classList.add('is-visible'));
+        const seen = new WeakSet();
+
+        if (!('IntersectionObserver' in window)) {
+            document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => el.classList.add('is-visible'));
             return;
         }
 
@@ -28,9 +29,26 @@ function useReveal() {
             { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
         );
 
-        elements.forEach((el) => observer.observe(el));
+        const observeNew = () => {
+            document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+                if (!seen.has(el)) {
+                    seen.add(el);
+                    observer.observe(el);
+                }
+            });
+        };
 
-        return () => observer.disconnect();
+        observeNew();
+
+        // Les cartes peuvent être recréées après un filtrage : on surveille
+        // l'ajout de nouveaux nœuds pour les révéler aussi.
+        const mutations = new MutationObserver(observeNew);
+        mutations.observe(document.body, { childList: true, subtree: true });
+
+        return () => {
+            mutations.disconnect();
+            observer.disconnect();
+        };
     }, [url]);
 }
 
