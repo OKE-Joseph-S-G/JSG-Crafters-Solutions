@@ -7,7 +7,10 @@
     <meta name="theme-color" content="#1a1c1a">
 
     @php
-        $site = \App\Support\SiteSettings::all();
+        $site = array_map(
+            fn ($value) => is_string($value) ? \App\Support\ContentTranslator::text($value) : $value,
+            \App\Support\SiteSettings::all(),
+        );
         $baseUrl = rtrim(url('/'), '/');
         $currentPath = request()->getPathInfo() ?: '/';
         $isEn = str_starts_with($currentPath, '/en');
@@ -35,7 +38,7 @@
                     '@type' => 'Person',
                     '@id' => $personId,
                     'name' => $site['creator_name'],
-                    'jobTitle' => 'Développeur Full Stack — Web, Mobile & DevOps',
+                    'jobTitle' => \App\Support\ContentTranslator::text('Développeur Full Stack — Web, Mobile & DevOps'),
                     'description' => $site['about_text'],
                     'url' => $baseUrl,
                     'image' => $socialImage,
