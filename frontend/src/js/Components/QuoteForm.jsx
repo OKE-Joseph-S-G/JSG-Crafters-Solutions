@@ -9,12 +9,14 @@ const budgets = [
     { value: '800000', label: '600 000 – 1 000 000 FCFA' },
     { value: '1500000', label: '1 000 000 – 2 000 000 FCFA' },
     { value: '3000000', label: 'Plus de 2 000 000 FCFA' },
+    { value: 'other', label: 'Autre montant (je précise)' },
 ];
 
 export default function QuoteForm({ services }) {
     const [startedAt] = useState(() => Math.floor(Date.now() / 1000));
     const [succeeded, setSucceeded] = useState(false);
     const [shake, setShake] = useState(false);
+    const [budgetChoice, setBudgetChoice] = useState('');
 
     const serviceOptions = useMemo(() => {
         const names = (services || []).map((service) => service.name);
@@ -39,6 +41,7 @@ export default function QuoteForm({ services }) {
             preserveScroll: true,
             onSuccess: () => {
                 form.reset('name', 'phone', 'email', 'budget', 'message', 'consent');
+                setBudgetChoice('');
                 setSucceeded(true);
             },
             onError: () => {
@@ -83,8 +86,10 @@ export default function QuoteForm({ services }) {
                         type="text"
                         value={form.data.name}
                         onChange={(event) => form.setData('name', event.target.value)}
-                        placeholder="Votre nom"
+                        placeholder="Ex : Jean Kossi"
                         autoComplete="name"
+                        pattern="[A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,}"
+                        title="Lettres, espaces, tirets et apostrophes uniquement"
                         required
                     />
                     {error('name')}
@@ -96,21 +101,25 @@ export default function QuoteForm({ services }) {
                         type="tel"
                         value={form.data.phone}
                         onChange={(event) => form.setData('phone', event.target.value)}
-                        placeholder="+229 01 00 00 00 00"
+                        placeholder="+229 01 59 88 57 34"
                         autoComplete="tel"
+                        pattern="^(?:\+|00)[0-9 ().\-]{8,20}$"
+                        title="Numéro au format international, ex : +229 01 59 88 57 34"
                         required
                     />
+                    <span className="field__hint">Format international avec indicatif du pays.</span>
                     {error('phone')}
                 </label>
 
                 <label className="field">
-                    <span className="field__label">E-mail</span>
+                    <span className="field__label">E-mail *</span>
                     <input
                         type="email"
                         value={form.data.email}
                         onChange={(event) => form.setData('email', event.target.value)}
                         placeholder="vous@exemple.com"
                         autoComplete="email"
+                        required
                     />
                     {error('email')}
                 </label>
@@ -134,8 +143,12 @@ export default function QuoteForm({ services }) {
                 <label className="field">
                     <span className="field__label">Budget envisagé</span>
                     <select
-                        value={form.data.budget}
-                        onChange={(event) => form.setData('budget', event.target.value)}
+                        value={budgetChoice}
+                        onChange={(event) => {
+                            const value = event.target.value;
+                            setBudgetChoice(value);
+                            form.setData('budget', value === 'other' ? '' : value);
+                        }}
                     >
                         {budgets.map((budget) => (
                             <option key={budget.value} value={budget.value}>
@@ -145,6 +158,23 @@ export default function QuoteForm({ services }) {
                     </select>
                     {error('budget')}
                 </label>
+
+                {budgetChoice === 'other' ? (
+                    <label className="field field--full">
+                        <span className="field__label">Votre budget en FCFA</span>
+                        <input
+                            type="text"
+                            inputMode="numeric"
+                            value={form.data.budget}
+                            onChange={(event) =>
+                                form.setData('budget', event.target.value.replace(/[^\d]/g, ''))
+                            }
+                            placeholder="Ex : 250000"
+                        />
+                        <span className="field__hint">Montant en FCFA, chiffres seulement.</span>
+                        {error('budget')}
+                    </label>
+                ) : null}
 
                 <label className="field field--full">
                     <span className="field__label">Votre projet *</span>

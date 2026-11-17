@@ -5,6 +5,12 @@ import AdminLayout from '../../../Layouts/AdminLayout';
 export default function QuotesIndex({ quotes, filters, statuses }) {
     const [search, setSearch] = useState(filters.q || '');
 
+    function destroy(quote) {
+        if (window.confirm(`Supprimer la demande de ${quote.name} ? Cette action est irréversible.`)) {
+            router.delete(`/admin/quotes/${quote.id}`, { preserveScroll: true });
+        }
+    }
+
     function applyFilter(status) {
         router.get('/admin/quotes', { status: status || undefined, q: search || undefined }, { preserveState: true });
     }
@@ -91,6 +97,15 @@ export default function QuotesIndex({ quotes, filters, statuses }) {
                                             >
                                                 Ouvrir
                                             </Link>
+                                            <button
+                                                type="button"
+                                                className="iconBtn iconBtn--danger"
+                                                onClick={() => destroy(quote)}
+                                                title="Supprimer cette demande"
+                                                aria-label={`Supprimer la demande de ${quote.name}`}
+                                            >
+                                                <i className="ti ti-trash" aria-hidden="true" />
+                                            </button>
                                         </td>
                                     </tr>
                                 ))}
