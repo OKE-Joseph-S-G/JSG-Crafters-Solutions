@@ -8,8 +8,8 @@ class ContentTranslator
 
     /** Champs traduits par type de contenu. */
     private const FIELDS = [
-        'experience' => ['role', 'company', 'description'],
-        'education' => ['degree', 'school', 'description'],
+        'experience' => ['role', 'company', 'period', 'description'],
+        'education' => ['degree', 'school', 'period', 'description'],
         'skill' => ['name', 'category', 'level'],
         'service' => ['name', 'description', 'summary', 'price_label', 'tagline', 'features'],
         'faq' => ['question', 'answer'],
