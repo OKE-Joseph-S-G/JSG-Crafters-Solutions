@@ -34,19 +34,19 @@ export default function Journey({ experiences, educations, skills }) {
                     <div className="journeyStats">
                         <div>
                             <strong>3+</strong>
-                            <span>années de pratique</span>
+                            <span>{t('années de pratique')}</span>
                         </div>
                         <div>
                             <strong>18</strong>
-                            <span>projets documentés</span>
+                            <span>{t('projets documentés')}</span>
                         </div>
                         <div>
                             <strong>4</strong>
-                            <span>langues parlées</span>
+                            <span>{t('langues parlées')}</span>
                         </div>
                         <div>
                             <strong>4</strong>
-                            <span>pôles : web, mobile, DevOps & sécurité</span>
+                            <span>{t('pôles : web, mobile, DevOps & sécurité')}</span>
                         </div>
                     </div>
 
@@ -135,8 +135,8 @@ export default function Journey({ experiences, educations, skills }) {
                         <div className="languageGrid">
                             {languages.map((language) => (
                                 <div className="languageCard" key={language.name}>
-                                    <strong>{language.name}</strong>
-                                    <span>{language.level}</span>
+                                    <strong>{t(language.name)}</strong>
+                                    <span>{t(language.level)}</span>
                                 </div>
                             ))}
                         </div>
@@ -147,8 +147,8 @@ export default function Journey({ experiences, educations, skills }) {
             <section className="section section--alt">
                 <div className="container pageCta">
                     <div>
-                        <span className="hero__eyebrow">Collaboration</span>
-                        <h2>Besoin d’un développeur qui comprend le métier ?</h2>
+                        <span className="hero__eyebrow">{t('Collaboration')}</span>
+                        <h2>{t('Besoin d’un développeur qui comprend le métier ?')}</h2>
                     </div>
                     <Link href="/#contact" className="btn btn--primary">
                         Me contacter <i className="ti ti-arrow-up-right" aria-hidden="true" />

@@ -123,7 +123,7 @@ export default function QuoteForm({ services }) {
                     >
                         {countries.map((country) => (
                             <option key={country.code} value={country.code}>
-                                {country.name} ({country.dial})
+                                {t(country.name)} ({country.dial})
                             </option>
                         ))}
                     </select>

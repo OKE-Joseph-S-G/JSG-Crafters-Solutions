@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useT } from '../lib/i18n';
 
 const ROTATION_MS = 6500;
 
@@ -35,6 +36,7 @@ function Author({ testimonial }) {
 export default function Testimonials({ testimonials = [] }) {
     const [index, setIndex] = useState(0);
     const [paused, setPaused] = useState(false);
+    const t = useT();
     const [desktop, setDesktop] = useState(
         () => typeof window !== 'undefined' && window.matchMedia('(min-width: 961px)').matches,
     );
@@ -201,11 +203,11 @@ export default function Testimonials({ testimonials = [] }) {
                         type="button"
                         className="testimonialsArrow"
                         onClick={() => goTo(index - 1)}
-                        aria-label="Témoignage précédent"
+                        aria-label={t('Témoignage précédent')}
                     >
                         <i className="ti ti-chevron-left" aria-hidden="true" />
                     </button>
-                    <div className="testimonialsDots" role="tablist" aria-label="Choisir un témoignage">
+                    <div className="testimonialsDots" role="tablist" aria-label={t('Choisir un témoignage')}>
                         {testimonials.map((testimonial, position) => (
                             <button
                                 type="button"
@@ -221,7 +223,7 @@ export default function Testimonials({ testimonials = [] }) {
                         type="button"
                         className="testimonialsArrow"
                         onClick={() => goTo(index + 1)}
-                        aria-label="Témoignage suivant"
+                        aria-label={t('Témoignage suivant')}
                     >
                         <i className="ti ti-chevron-right" aria-hidden="true" />
                     </button>

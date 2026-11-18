@@ -868,7 +868,7 @@ export default function Home({
                                     <i className="ti ti-phone" aria-hidden="true" />
                                 </span>
                                 <span>
-                                    <em>Téléphone</em>
+                                    <em>{t('Téléphone')}</em>
                                     <strong>{site.phone}</strong>
                                 </span>
                             </a>

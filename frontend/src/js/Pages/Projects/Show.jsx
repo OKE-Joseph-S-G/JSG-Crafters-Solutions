@@ -3,9 +3,11 @@ import { useEffect, useState } from 'react';
 import PublicLayout from '../../Layouts/PublicLayout';
 import ContactCta from '../../Components/ContactCta';
 import { categoryLabel, categoryLongLabel } from '../../lib/projectCategories';
+import { useT } from '../../lib/i18n';
 
 export default function ProjectShow({ project, related }) {
     const [lightbox, setLightbox] = useState(null);
+    const t = useT();
 
     useEffect(() => {
         if (!lightbox) {
@@ -77,7 +79,7 @@ export default function ProjectShow({ project, related }) {
                                         rel="noopener noreferrer"
                                         className="btn btn--primary"
                                     >
-                                        Voir la démo <i className="ti ti-external-link" aria-hidden="true" />
+                                        {t('Voir la démo')} <i className="ti ti-external-link" aria-hidden="true" />
                                     </a>
                                 ) : null}
                                 {project.github_url ? (
@@ -116,7 +118,7 @@ export default function ProjectShow({ project, related }) {
                                     <span className="caseItem__icon">
                                         <i className={`ti ${item.icon}`} aria-hidden="true" />
                                     </span>
-                                    <strong>{item.label}</strong>
+                                    <strong>{t(item.label)}</strong>
                                     <p>{item.value}</p>
                                 </div>
                             ))}
@@ -144,7 +146,7 @@ export default function ProjectShow({ project, related }) {
 
                     {project.description ? (
                         <div className="caseBody">
-                            <h2>Le projet en détail</h2>
+                            <h2>{t('Le projet en détail')}</h2>
                             {project.description.split('\n\n').map((paragraph) => (
                                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
                             ))}
@@ -227,7 +229,7 @@ export default function ProjectShow({ project, related }) {
                                 onClick={() =>
                                     setLightbox((lightbox - 1 + project.images.length) % project.images.length)
                                 }
-                                aria-label="Image précédente"
+                                aria-label={t('Image précédente')}
                             >
                                 <i className="ti ti-arrow-left" aria-hidden="true" />
                             </button>
@@ -239,7 +241,7 @@ export default function ProjectShow({ project, related }) {
                                 type="button"
                                 className="iconBtn"
                                 onClick={() => setLightbox((lightbox + 1) % project.images.length)}
-                                aria-label="Image suivante"
+                                aria-label={t('Image suivante')}
                             >
                                 <i className="ti ti-arrow-right" aria-hidden="true" />
                             </button>

@@ -119,7 +119,7 @@ export default function ProjectCard({ project, index = 0 }) {
                         rel="noopener noreferrer"
                         className="iconBtn"
                         aria-label={`Démo de ${project.title}`}
-                        title="Démo en ligne"
+                        title={t('Démo en ligne')}
                     >
                         <i className="ti ti-external-link" aria-hidden="true" />
                     </a>

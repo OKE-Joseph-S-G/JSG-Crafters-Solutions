@@ -244,8 +244,8 @@ export default function Cv({ experiences, educations, skills, projects }) {
                     <div className="container">
                         <div className="sectionHeadRow">
                             <div className="sectionHead">
-                                <div className="hero__eyebrow">Réalisations</div>
-                                <h2>Des projets concrets, documentés.</h2>
+                                <div className="hero__eyebrow">{t('Réalisations')}</div>
+                                <h2>{t('Des projets concrets, documentés.')}</h2>
                             </div>
                             <Link href="/projets" className="btn btn--ghost sectionHeadRow__cta">
                                 {t('Tous les projets')} <i className="ti ti-arrow-right" aria-hidden="true" />
