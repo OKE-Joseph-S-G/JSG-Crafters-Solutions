@@ -376,6 +376,7 @@ const en = {
     'Autres projets': 'Other projects',
     'Un projet similaire ?': 'Have a similar project?',
     'Me contacter': 'Contact me',
+    'Décrivez votre contexte : je vous réponds sous 24 h ouvrées avec une première lecture, les risques à anticiper et une estimation claire.': 'Describe your context: I will reply within 24 business hours with a first review, the risks to anticipate and a clear estimate.',
 };
 
 
