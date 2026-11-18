@@ -361,6 +361,8 @@ const en = {
     'Interfaces sur mesure': 'Custom interfaces',
     'Spécialités': 'Specialities',
     'Spécialités : sites vitrines, applications web, boutiques en ligne, interfaces sur mesure.': 'Specialities: showcase websites, web applications, online shops, custom interfaces.',
+    'Français · Anglais · Yoruba · Goun': 'French · English · Yoruba · Goun',
+    'Full Stack · Web & Mobile': 'Full Stack · Web & Mobile',
 };
 
 

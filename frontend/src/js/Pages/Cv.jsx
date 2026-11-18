@@ -168,7 +168,7 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                     <i className={item.icon} aria-hidden="true" />
                                 </span>
                                 <h3>{t(item.title)}</h3>
-                                <p>{item.text}</p>
+                                <p>{t(item.text)}</p>
                             </article>
                         ))}
                     </div>
@@ -217,8 +217,7 @@ export default function Cv({ experiences, educations, skills, projects }) {
                         <div className="hero__eyebrow">{t('Compétences')}</div>
                         <h2>{t('Des outils maîtrisés, choisis avec raison.')}</h2>
                         <p className="section__subtitle">
-                            Les niveaux indiqués sont volontairement nuancés : « expert » signifie une pratique
-                            quotidienne, « amateur » un usage ponctuel et honnête.
+                            {t('Les niveaux indiqués sont volontairement nuancés : « expert » signifie une pratique quotidienne, « amateur » un usage ponctuel et honnête.')}
                         </p>
                     </div>
                     <div className="cvSkillGrid">

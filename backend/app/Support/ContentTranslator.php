@@ -31,7 +31,9 @@ class ContentTranslator
                 : [];
         }
 
-        return self::$map[$value] ?? $value;
+        $needle = str_replace("\r", '', $value);
+
+        return self::$map[$needle] ?? $value;
     }
 
     /** @return array<string, mixed> */

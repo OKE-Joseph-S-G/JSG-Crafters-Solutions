@@ -636,11 +636,11 @@ export default function Home({
                             </div>
                             <div>
                                 <span>{t('Spécialité')}</span>
-                                <strong>Full Stack · Web & Mobile</strong>
+                                <strong>{t('Full Stack · Web & Mobile')}</strong>
                             </div>
                             <div>
                                 <span>{t('Langues')}</span>
-                                <strong>Français · Anglais · Yoruba · Goun</strong>
+                                <strong>{t('Français · Anglais · Yoruba · Goun')}</strong>
                             </div>
                         </div>
 
@@ -739,8 +739,8 @@ export default function Home({
             <section className="section section--alt" id="parcours">
                 <div className="container journeyTeaser">
                     <div className="journeyTeaser__col">
-                        <div className="hero__eyebrow">Expérience</div>
-                        <h2>Un parcours nourri par la pratique.</h2>
+                        <div className="hero__eyebrow">{t('Expériences')}</div>
+                        <h2>{t('Un parcours nourri par la pratique.')}</h2>
                         <div className="timeline timeline--compact">
                             {experiences.map((experience) => (
                                 <article className="timelineItem" key={experience.id}>
@@ -756,8 +756,8 @@ export default function Home({
                     </div>
 
                     <div className="journeyTeaser__col">
-                        <div className="hero__eyebrow">Compétences</div>
-                        <h2>Des outils maîtrisés, choisis avec raison.</h2>
+                        <div className="hero__eyebrow">{t('Compétences')}</div>
+                        <h2>{t('Des outils maîtrisés, choisis avec raison.')}</h2>
                         <div className="skillGroups">
                             {Object.entries(skillGroups).map(([category, items]) => (
                                 <div className="skillGroup" key={category}>
