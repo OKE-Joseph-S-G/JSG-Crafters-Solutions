@@ -29,6 +29,7 @@ const en = {
     // Hero
     'Développeur Full Stack · Solutions digitales': 'Full Stack Developer · Digital solutions',
     'Une architecture numérique pensée pour durer.': 'A digital architecture built to last.',
+    'Une architecture numérique': 'A digital architecture',
     ' pensée pour durer.': ' built to last.',
     'Je conçois des sites, applications et systèmes sur mesure, avec la rigueur d’un bureau d’études et l’exigence d’un studio de design — pour des entreprises qui veulent être prises au sérieux en ligne.': 'I design websites, applications and custom systems, combining engineering rigor with design studio standards — for businesses that want to be taken seriously online.',
     'Démarrer un projet': 'Start a project',
