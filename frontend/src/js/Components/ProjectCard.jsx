@@ -97,7 +97,7 @@ export default function ProjectCard({ project, index = 0 }) {
 
             <div className="projectCard__actions">
                 <Link href={`/projets/${project.slug}`} className="btn btn--ghost btn--small">
-                    Étude de cas
+                    {t('Étude de cas')}
                     <i className="ti ti-arrow-right" aria-hidden="true" />
                 </Link>
                 {project.github_url ? (

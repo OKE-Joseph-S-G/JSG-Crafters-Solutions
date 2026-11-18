@@ -225,7 +225,7 @@ export default function QuoteForm({ services }) {
             {/* Piège à robots : champ invisible pour les humains. */}
             <div className="honeypot" aria-hidden="true">
                 <label>
-                    Ne pas remplir
+                    {t('Ne pas remplir')}
                     <input
                         type="text"
                         tabIndex="-1"
@@ -243,8 +243,7 @@ export default function QuoteForm({ services }) {
                     onChange={(event) => form.setData('consent', event.target.checked)}
                 />
                 <span>
-                    J’accepte que mes informations soient utilisées uniquement pour être recontacté au sujet de
-                    cette demande.
+                    {t('J’accepte que mes informations soient utilisées uniquement pour être recontacté au sujet de cette demande.')}
                 </span>
             </label>
             {error('consent')}

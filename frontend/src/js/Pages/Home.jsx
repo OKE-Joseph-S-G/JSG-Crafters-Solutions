@@ -410,20 +410,20 @@ function OrbitVisual({ settings, projectCount }) {
             </div>
 
             <div className="heroTariffs">
-                <div className="heroTariffs__title">Tarifs indicatifs</div>
+                <div className="heroTariffs__title">{t('Tarifs indicatifs')}</div>
                 <div className="heroTariffs__row">
-                    <span>Site vitrine</span>
-                    <strong>dès 150 000 F</strong>
+                    <span>{t('Site vitrine')}</span>
+                    <strong>{t('dès 150 000 F')}</strong>
                 </div>
                 <div className="heroTariffs__row">
-                    <span>Site d’entreprise</span>
-                    <strong>dès 350 000 F</strong>
+                    <span>{t('Site d’entreprise')}</span>
+                    <strong>{t('dès 350 000 F')}</strong>
                 </div>
                 <div className="heroTariffs__row">
-                    <span>Application sur mesure</span>
-                    <strong>dès 800 000 F</strong>
+                    <span>{t('Application sur mesure')}</span>
+                    <strong>{t('dès 800 000 F')}</strong>
                 </div>
-                <div className="heroTariffs__footer">Devis gratuit et sans engagement</div>
+                <div className="heroTariffs__footer">{t('Devis gratuit et sans engagement')}</div>
             </div>
         </div>
     );
@@ -543,27 +543,18 @@ export default function Home({
                     <div className="trustGrid">
                         <article className="trustCard reveal">
                             <span className="trustCard__num">01</span>
-                            <h3>Une image professionnelle</h3>
-                            <p>
-                                Un environnement digital propre, moderne et crédible pour renforcer la
-                                confiance de vos clients dès le premier regard.
-                            </p>
+                            <h3>{t('Une image professionnelle')}</h3>
+                            <p>{t('Un environnement digital propre, moderne et crédible pour renforcer la confiance de vos clients dès le premier regard.')}</p>
                         </article>
                         <article className="trustCard reveal">
                             <span className="trustCard__num">02</span>
-                            <h3>Un partenaire sérieux</h3>
-                            <p>
-                                Des solutions adaptées à votre activité, avec un accompagnement clair de la
-                                conception jusqu’au lancement.
-                            </p>
+                            <h3>{t('Un partenaire sérieux')}</h3>
+                            <p>{t('Des solutions adaptées à votre activité, avec un accompagnement clair de la conception jusqu’au lancement.')}</p>
                         </article>
                         <article className="trustCard reveal">
                             <span className="trustCard__num">03</span>
-                            <h3>Des résultats concrets</h3>
-                            <p>
-                                Des sites rapides, des applications performantes et des interfaces pensées
-                                pour convertir et fidéliser votre audience.
-                            </p>
+                            <h3>{t('Des résultats concrets')}</h3>
+                            <p>{t('Des sites rapides, des applications performantes et des interfaces pensées pour convertir et fidéliser votre audience.')}</p>
                         </article>
                     </div>
                 </div>
@@ -617,7 +608,7 @@ export default function Home({
                             <i className="ti ti-git-branch" aria-hidden="true" /> {t('Versionnage et documentation')}
                         </span>
                         <span>
-                            <i className="ti ti-clock-hour-4" aria-hidden="true" /> Réponse sous 24 h ouvrées
+                            <i className="ti ti-clock-hour-4" aria-hidden="true" /> {t('Réponse sous 24 h ouvrées')}
                         </span>
                     </div>
                 </div>
@@ -696,8 +687,7 @@ export default function Home({
 
                     <p className="pricingNote">
                         <i className="ti ti-info-circle" aria-hidden="true" />
-                        Les tarifs sont indicatifs et exprimés en FCFA. Le paiement se fait généralement en trois
-                        étapes : 40 % au lancement, 30 % à la validation de la maquette, 30 % à la mise en ligne.
+                        {t('Les tarifs sont indicatifs et exprimés en FCFA. Le paiement se fait généralement en trois étapes : 40 % au lancement, 30 % à la validation de la maquette, 30 % à la mise en ligne.')}
                     </p>
                 </div>
             </section>
@@ -761,7 +751,7 @@ export default function Home({
                             ))}
                         </div>
                         <LocalizedLink href="/parcours" className="btn btn--link">
-                            Voir le parcours complet <i className="ti ti-arrow-right" aria-hidden="true" />
+                            {t('Voir le parcours complet')} <i className="ti ti-arrow-right" aria-hidden="true" />
                         </LocalizedLink>
                     </div>
 
@@ -806,7 +796,7 @@ export default function Home({
                 <div className="container">
                     <SectionHead
                         eyebrow="Questions fréquentes"
-                        title="Tout ce qu’il faut savoir avant de démarrer."
+                        title={t('Tout ce qu’il faut savoir avant de démarrer.')}
                         align="center"
                     />
                     <FaqAccordion faqs={faqs} />
@@ -817,11 +807,10 @@ export default function Home({
             <section className="section contactSection" id="contact">
                 <div className="container contactSection__grid">
                     <div className="contactSection__intro">
-                        <div className="hero__eyebrow">Contact</div>
-                        <h2>Parlons de votre projet.</h2>
+                        <div className="hero__eyebrow">{t('Contact')}</div>
+                        <h2>{t('Parlons de votre projet.')}</h2>
                         <p className="lead">
-                            Décrivez votre besoin en quelques lignes. Je vous réponds sous 24 h ouvrées avec une
-                            première lecture et, si possible, une estimation.
+                            {t('Décrivez votre besoin en quelques lignes. Je vous réponds sous 24 h ouvrées avec une première lecture et, si possible, une estimation.')}
                         </p>
 
                         <div className="quickContact">
@@ -832,7 +821,7 @@ export default function Home({
                                     rel="noopener noreferrer"
                                     className="btn btn--primary"
                                 >
-                                    Réserver un appel de 15 min
+                                    {t('Réserver un appel de 15 min')}
                                     <i className="ti ti-calendar-event" aria-hidden="true" />
                                 </a>
                             ) : null}
@@ -849,7 +838,7 @@ export default function Home({
                             ) : null}
                             <span className="quickContact__promise">
                                 <i className="ti ti-clock-hour-4" aria-hidden="true" />
-                                Réponse sous 24 h
+                                {t('Réponse sous 24 h')}
                             </span>
                         </div>
 
@@ -859,7 +848,7 @@ export default function Home({
                                     <i className="ti ti-mail" aria-hidden="true" />
                                 </span>
                                 <span>
-                                    <em>E-mail</em>
+                                    <em>{t('E-mail')}</em>
                                     <strong>{site.email}</strong>
                                 </span>
                             </a>
@@ -915,7 +904,7 @@ export default function Home({
                     <div className="eduStrip reveal">
                         <div>
                             <span className="hero__eyebrow">Formation</span>
-                            <h2>Apprendre en continu, livrer avec rigueur.</h2>
+                            <h2>{t('Apprendre en continu, livrer avec rigueur.')}</h2>
                         </div>
                         <div className="eduStrip__items">
                             {educations.map((education) => (

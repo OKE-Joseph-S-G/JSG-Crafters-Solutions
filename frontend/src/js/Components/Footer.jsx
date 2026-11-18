@@ -29,8 +29,7 @@ export default function Footer({ site }) {
                             </span>
                         </LocalizedLink>
                         <p>
-                            Portfolio professionnel de {site.creator_name}. Sites web, applications
-                            mobiles et systèmes de gestion conçus avec exigence.
+                            {t('Portfolio professionnel de')} {site.creator_name}. {t('Sites web, applications mobiles et systèmes de gestion conçus avec exigence.')}
                         </p>
                         <p className="footer__status">
                             <span className="statusDot" aria-hidden="true" />
