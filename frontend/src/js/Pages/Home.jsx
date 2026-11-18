@@ -512,20 +512,20 @@ export default function Home({
                         </div>
 
                         <div className="hero__badges">
-                            <span className="pill">Portfolio vérifiable</span>
-                            <span className="pill">Accompagnement complet</span>
-                            <span className="pill">Livraison maîtrisée</span>
+                            <span className="pill">{t('Portfolio vérifiable')}</span>
+                            <span className="pill">{t('Accompagnement complet')}</span>
+                            <span className="pill">{t('Livraison maîtrisée')}</span>
                         </div>
 
                         <div className="hero__mini">
                             <span>
-                                <i className="ti ti-shield-check" aria-hidden="true" /> Sécurité éprouvée
+                                <i className="ti ti-shield-check" aria-hidden="true" /> {t('Sécurité éprouvée')}
                             </span>
                             <span>
-                                <i className="ti ti-palette" aria-hidden="true" /> Design soigné
+                                <i className="ti ti-palette" aria-hidden="true" /> {t('Design soigné')}
                             </span>
                             <span>
-                                <i className="ti ti-cash" aria-hidden="true" /> Tarification transparente
+                                <i className="ti ti-cash" aria-hidden="true" /> {t('Tarification transparente')}
                             </span>
                         </div>
                     </div>
@@ -573,12 +573,11 @@ export default function Home({
                 <div className="container">
                     <div className="proofIntro">
                         <div>
-                            <div className="hero__eyebrow">Preuves</div>
-                            <h2>Des projets vérifiables, pas des promesses.</h2>
+                            <div className="hero__eyebrow">{t('Preuves')}</div>
+                            <h2>{t('Des projets vérifiables, pas des promesses.')}</h2>
                         </div>
                         <p>
-                            Chaque étude de cas expose le problème, la solution et le résultat. Les démonstrations
-                            et le code source sont liés lorsqu’ils sont publics — sans résultat inventé.
+                            {t('Chaque étude de cas expose le problème, la solution et le résultat. Les démonstrations et le code source sont liés lorsqu’ils sont publics — sans résultat inventé.')}
                         </p>
                     </div>
 
@@ -587,34 +586,34 @@ export default function Home({
                             <strong>
                                 <CountUp value={projects.length} />
                             </strong>
-                            <span>projets documentés</span>
+                            <span>{t('projets documentés')}</span>
                         </div>
                         <div className="proofCard reveal">
                             <strong>
                                 <CountUp value={verifiedProjects} />
                             </strong>
-                            <span>avec démo ou code source public</span>
+                            <span>{t('avec démo ou code source public')}</span>
                         </div>
                         <div className="proofCard reveal">
                             <strong>
                                 <CountUp value={completeRate} suffix="%" />
                             </strong>
-                            <span>des études de cas complètes</span>
+                            <span>{t('des études de cas complètes')}</span>
                         </div>
                         <div className="proofCard reveal">
                             <strong>
                                 <CountUp value={services.length} />
                             </strong>
-                            <span>offres cadrées et chiffrées</span>
+                            <span>{t('offres cadrées et chiffrées')}</span>
                         </div>
                     </div>
 
                     <div className="proofFoot">
                         <span>
-                            <i className="ti ti-shield-check" aria-hidden="true" /> Sécurité et sauvegardes
+                            <i className="ti ti-shield-check" aria-hidden="true" /> {t('Sécurité et sauvegardes')}
                         </span>
                         <span>
-                            <i className="ti ti-git-branch" aria-hidden="true" /> Versionnage et documentation
+                            <i className="ti ti-git-branch" aria-hidden="true" /> {t('Versionnage et documentation')}
                         </span>
                         <span>
                             <i className="ti ti-clock-hour-4" aria-hidden="true" /> Réponse sous 24 h ouvrées
@@ -634,21 +633,21 @@ export default function Home({
                     />
 
                     <div className="aboutSection__content reveal">
-                        <div className="hero__eyebrow">À propos</div>
+                        <div className="hero__eyebrow">{t('À propos')}</div>
                         <h2>{site.about_title}</h2>
                         <AboutText text={site.about_text} />
 
                         <div className="aboutMeta">
                             <div>
-                                <span>Localisation</span>
+                                <span>{t('Localisation')}</span>
                                 <strong>{site.location}</strong>
                             </div>
                             <div>
-                                <span>Spécialité</span>
+                                <span>{t('Spécialité')}</span>
                                 <strong>Full Stack · Web & Mobile</strong>
                             </div>
                             <div>
-                                <span>Langues</span>
+                                <span>{t('Langues')}</span>
                                 <strong>Français · Anglais · Yoruba · Goun</strong>
                             </div>
                         </div>
@@ -891,7 +890,7 @@ export default function Home({
                                     <i className="ti ti-map-pin" aria-hidden="true" />
                                 </span>
                                 <span>
-                                    <em>Localisation</em>
+                                    <em>{t('Localisation')}</em>
                                     <strong>{site.location}</strong>
                                 </span>
                             </div>

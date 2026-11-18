@@ -337,6 +337,22 @@ const en = {
     'Intermédiaire': 'Intermediate',
     'Avancé': 'Advanced',
     'Expert': 'Expert',
+    'Portfolio vérifiable': 'Verifiable portfolio',
+    'Accompagnement complet': 'Full support',
+    'Livraison maîtrisée': 'Controlled delivery',
+    'Sécurité éprouvée': 'Proven security',
+    'Design soigné': 'Careful design',
+    'Tarification transparente': 'Transparent pricing',
+    'projets documentés': 'documented projects',
+    'avec démo ou code source public': 'with public demo or source code',
+    'des études de cas complètes': 'of complete case studies',
+    'offres cadrées et chiffrées': 'clear, priced offers',
+    'Sécurité et sauvegardes': 'Security and backups',
+    'Versionnage et documentation': 'Version control and documentation',
+    'Localisation': 'Location',
+    'Spécialité': 'Speciality',
+    'Langues': 'Languages',
+    'Discuter de ce service': 'Discuss this service',
 };
 
 

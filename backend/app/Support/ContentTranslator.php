@@ -11,7 +11,7 @@ class ContentTranslator
         'experience' => ['role', 'company', 'description'],
         'education' => ['degree', 'school', 'description'],
         'skill' => ['category', 'level'],
-        'service' => ['name', 'description', 'price_label', 'tagline', 'features'],
+        'service' => ['name', 'description', 'summary', 'price_label', 'tagline', 'features'],
         'faq' => ['question', 'answer'],
         'step' => ['title', 'description'],
         'testimonial' => ['role', 'company', 'quote'],

@@ -1,6 +1,8 @@
 import { Link } from '@inertiajs/react';
+import { useT } from '../lib/i18n';
 
 export default function ServiceCard({ service, index = 0 }) {
+    const t = useT();
     return (
         <article className="serviceCard reveal" style={{ transitionDelay: `${(index % 3) * 60}ms` }}>
             <div className="serviceCard__top">
@@ -27,7 +29,7 @@ export default function ServiceCard({ service, index = 0 }) {
             ) : null}
 
             <Link href="/#contact" className="btn btn--ghost btn--small serviceCard__cta">
-                Discuter de ce service
+                {t('Discuter de ce service')}
                 <i className="ti ti-arrow-up-right" aria-hidden="true" />
             </Link>
         </article>
