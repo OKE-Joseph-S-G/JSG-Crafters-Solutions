@@ -167,7 +167,7 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                 <span className="cvHighlight__icon">
                                     <i className={item.icon} aria-hidden="true" />
                                 </span>
-                                <h3>{item.title}</h3>
+                                <h3>{t(item.title)}</h3>
                                 <p>{item.text}</p>
                             </article>
                         ))}
