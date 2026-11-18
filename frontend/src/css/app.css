@@ -5268,7 +5268,7 @@ a.contactList__item:hover {
 
 .proofCard strong {
     font-family: var(--font-heading);
-    font-size: clamp(30px, 3.4vw, 44px);
+    font-size: clamp(36px, 3.6vw, 48px);
     font-weight: 600;
     line-height: 1;
     color: var(--accent);
