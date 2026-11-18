@@ -1,6 +1,7 @@
-import { Link, usePage } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import PublicLayout from '../Layouts/PublicLayout';
 import ContactCta from '../Components/ContactCta';
+import LocalizedLink from '../Components/LocalizedLink';
 import { useTimelineDraw } from '../lib/useTimelineDraw';
 import { useT } from '../lib/i18n';
 
@@ -99,10 +100,10 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                     </a>
                                 </>
                             ) : (
-                                <Link href="/#contact" className="btn btn--primary">
+                                <LocalizedLink href="/#contact" className="btn btn--primary">
                                     {t('Demander le CV')}
                                     <i className="ti ti-mail" aria-hidden="true" />
-                                </Link>
+                                </LocalizedLink>
                             )}
                             {site.booking_url ? (
                                 <a
@@ -146,9 +147,9 @@ export default function Cv({ experiences, educations, skills, projects }) {
                             <div className="cvPreview__empty">
                                 <i className="ti ti-file-off" aria-hidden="true" />
                                 <p>Le CV n’est pas encore disponible en ligne.</p>
-                                <Link href="/#contact" className="btn btn--ghost btn--small">
+                                <LocalizedLink href="/#contact" className="btn btn--ghost btn--small">
                                     Demander une copie
-                                </Link>
+                                </LocalizedLink>
                             </div>
                         )}
                     </div>
@@ -246,14 +247,14 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                 <div className="hero__eyebrow">{t('Réalisations')}</div>
                                 <h2>{t('Des projets concrets, documentés.')}</h2>
                             </div>
-                            <Link href="/projets" className="btn btn--ghost sectionHeadRow__cta">
+                            <LocalizedLink href="/projets" className="btn btn--ghost sectionHeadRow__cta">
                                 {t('Tous les projets')} <i className="ti ti-arrow-right" aria-hidden="true" />
-                            </Link>
+                            </LocalizedLink>
                         </div>
 
                         <div className="cvProjectList">
                             {projects.map((project) => (
-                                <Link
+                                <LocalizedLink
                                     href={`/projets/${project.slug}`}
                                     className="cvProject"
                                     key={project.id}
@@ -269,7 +270,7 @@ export default function Cv({ experiences, educations, skills, projects }) {
                                         <p>{project.result || project.summary}</p>
                                     </div>
                                     <i className="ti ti-arrow-up-right" aria-hidden="true" />
-                                </Link>
+                                </LocalizedLink>
                             ))}
                         </div>
                     </div>

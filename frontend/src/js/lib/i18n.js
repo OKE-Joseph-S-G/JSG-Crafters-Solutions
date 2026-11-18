@@ -363,6 +363,19 @@ const en = {
     'Spécialités : sites vitrines, applications web, boutiques en ligne, interfaces sur mesure.': 'Specialities: showcase websites, web applications, online shops, custom interfaces.',
     'Français · Anglais · Yoruba · Goun': 'French · English · Yoruba · Goun',
     'Full Stack · Web & Mobile': 'Full Stack · Web & Mobile',
+    'technologies': 'technologies',
+    'année de livraison': 'delivery year',
+    'En ligne': 'Online',
+    'Sur demande': 'On request',
+    'démonstration': 'demo',
+    'Public': 'Public',
+    'Privé': 'Private',
+    'code source': 'source code',
+    'Captures du projet': 'Project screenshots',
+    'Code source': 'Source code',
+    'Autres projets': 'Other projects',
+    'Un projet similaire ?': 'Have a similar project?',
+    'Me contacter': 'Contact me',
 };
 
 

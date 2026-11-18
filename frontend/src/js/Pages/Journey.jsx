@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
+import LocalizedLink from '../Components/LocalizedLink';
 import PublicLayout from '../Layouts/PublicLayout';
 import { useTimelineDraw } from '../lib/useTimelineDraw';
 import { useT } from '../lib/i18n';
@@ -150,9 +150,9 @@ export default function Journey({ experiences, educations, skills }) {
                         <span className="hero__eyebrow">{t('Collaboration')}</span>
                         <h2>{t('Besoin d’un développeur qui comprend le métier ?')}</h2>
                     </div>
-                    <Link href="/#contact" className="btn btn--primary">
-                        Me contacter <i className="ti ti-arrow-up-right" aria-hidden="true" />
-                    </Link>
+                    <LocalizedLink href="/#contact" className="btn btn--primary">
+                        {t('Me contacter')} <i className="ti ti-arrow-up-right" aria-hidden="true" />
+                    </LocalizedLink>
                 </div>
             </section>
         </PublicLayout>

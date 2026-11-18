@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link } from '@inertiajs/react';
+import LocalizedLink from './LocalizedLink';
 import { categoryLabel } from '../lib/projectCategories';
 import { useT } from '../lib/i18n';
 
@@ -50,7 +50,7 @@ export default function ProjectCard({ project, index = 0 }) {
             onPointerMove={handleMove}
             onPointerLeave={handleLeave}
         >
-            <Link href={`/projets/${project.slug}`} className="projectCard__visual" ref={visualRef}>
+            <LocalizedLink href={`/projets/${project.slug}`} className="projectCard__visual" ref={visualRef}>
                 <img
                     src={project.cover_url}
                     alt={`Aperçu du projet ${project.title}`}
@@ -62,7 +62,7 @@ export default function ProjectCard({ project, index = 0 }) {
                     <span>Voir le projet</span>
                     <i className="ti ti-arrow-up-right" aria-hidden="true" />
                 </span>
-            </Link>
+            </LocalizedLink>
 
             <div className="projectCard__meta">
                 <span>{t(categoryLabel(project.category))}</span>
@@ -71,7 +71,7 @@ export default function ProjectCard({ project, index = 0 }) {
             </div>
 
             <h3>
-                <Link href={`/projets/${project.slug}`}>{project.title}</Link>
+                <LocalizedLink href={`/projets/${project.slug}`}>{project.title}</LocalizedLink>
             </h3>
             <p>{project.summary}</p>
 
@@ -96,10 +96,10 @@ export default function ProjectCard({ project, index = 0 }) {
             ) : null}
 
             <div className="projectCard__actions">
-                <Link href={`/projets/${project.slug}`} className="btn btn--ghost btn--small">
+                <LocalizedLink href={`/projets/${project.slug}`} className="btn btn--ghost btn--small">
                     {t('Étude de cas')}
                     <i className="ti ti-arrow-right" aria-hidden="true" />
-                </Link>
+                </LocalizedLink>
                 {project.github_url ? (
                     <a
                         href={project.github_url}

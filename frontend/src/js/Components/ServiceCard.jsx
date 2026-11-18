@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import LocalizedLink from './LocalizedLink';
 import { useT } from '../lib/i18n';
 
 export default function ServiceCard({ service, index = 0 }) {
@@ -28,10 +28,10 @@ export default function ServiceCard({ service, index = 0 }) {
                 </ul>
             ) : null}
 
-            <Link href="/#contact" className="btn btn--ghost btn--small serviceCard__cta">
+            <LocalizedLink href="/#contact" className="btn btn--ghost btn--small serviceCard__cta">
                 {t('Discuter de ce service')}
                 <i className="ti ti-arrow-up-right" aria-hidden="true" />
-            </Link>
+            </LocalizedLink>
         </article>
     );
 }

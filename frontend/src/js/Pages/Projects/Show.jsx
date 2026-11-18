@@ -1,7 +1,7 @@
-import { Link } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import PublicLayout from '../../Layouts/PublicLayout';
 import ContactCta from '../../Components/ContactCta';
+import LocalizedLink from '../../Components/LocalizedLink';
 import { categoryLabel, categoryLongLabel } from '../../lib/projectCategories';
 import { useT } from '../../lib/i18n';
 
@@ -45,9 +45,9 @@ export default function ProjectShow({ project, related }) {
             <article className="caseStudy">
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Fil d’Ariane">
-                        <Link href="/">Accueil</Link>
+                        <LocalizedLink href="/">{t('Accueil')}</LocalizedLink>
                         <span aria-hidden="true">/</span>
-                        <Link href="/projets">Projets</Link>
+                        <LocalizedLink href="/projets">{t('Projets')}</LocalizedLink>
                         <span aria-hidden="true">/</span>
                         <span aria-current="page">{project.title}</span>
                     </nav>
@@ -55,7 +55,7 @@ export default function ProjectShow({ project, related }) {
                     <header className="caseHeader">
                         <div>
                             <div className="hero__eyebrow">
-                                {categoryLongLabel(project.category)}
+                                {t(categoryLongLabel(project.category))}
                                 {project.year ? ` · ${project.year}` : ''}
                             </div>
                             <h1>{project.title}</h1>
@@ -89,12 +89,12 @@ export default function ProjectShow({ project, related }) {
                                         rel="noopener noreferrer"
                                         className="btn btn--ghost"
                                     >
-                                        Code source <i className="ti ti-brand-github" aria-hidden="true" />
+                                        {t('Code source')} <i className="ti ti-brand-github" aria-hidden="true" />
                                     </a>
                                 ) : null}
-                                <Link href="/#contact" className="btn btn--link">
-                                    Un projet similaire ? <i className="ti ti-arrow-right" aria-hidden="true" />
-                                </Link>
+                                <LocalizedLink href="/#contact" className="btn btn--link">
+                                    {t('Un projet similaire ?')} <i className="ti ti-arrow-right" aria-hidden="true" />
+                                </LocalizedLink>
                             </div>
                         </div>
 
@@ -128,19 +128,19 @@ export default function ProjectShow({ project, related }) {
                     <div className="caseProof">
                         <div>
                             <strong>{project.tech?.length || 0}</strong>
-                            <span>technologies</span>
+                            <span>{t('technologies')}</span>
                         </div>
                         <div>
                             <strong>{project.year || '—'}</strong>
-                            <span>année de livraison</span>
+                            <span>{t('année de livraison')}</span>
                         </div>
                         <div>
-                            <strong>{project.demo_url ? 'En ligne' : 'Sur demande'}</strong>
-                            <span>démonstration</span>
+                            <strong>{project.demo_url ? t('En ligne') : t('Sur demande')}</strong>
+                            <span>{t('démonstration')}</span>
                         </div>
                         <div>
-                            <strong>{project.github_url ? 'Public' : 'Privé'}</strong>
-                            <span>code source</span>
+                            <strong>{project.github_url ? t('Public') : t('Privé')}</strong>
+                            <span>{t('code source')}</span>
                         </div>
                     </div>
 
@@ -155,7 +155,7 @@ export default function ProjectShow({ project, related }) {
 
                     {project.images?.length ? (
                         <section className="caseGallery">
-                            <h2>Captures du projet</h2>
+                            <h2>{t('Captures du projet')}</h2>
                             <div className="galleryGrid">
                                 {project.images.map((image, index) => (
                                     <button
@@ -177,17 +177,17 @@ export default function ProjectShow({ project, related }) {
 
                     {related?.length ? (
                         <section className="related">
-                            <h2>Autres projets</h2>
+                            <h2>{t('Autres projets')}</h2>
                             <div className="relatedGrid">
                                 {related.map((item) => (
-                                    <Link href={`/projets/${item.slug}`} className="relatedCard" key={item.id}>
+                                    <LocalizedLink href={`/projets/${item.slug}`} className="relatedCard" key={item.id}>
                                         <img src={item.cover_url} alt="" loading="lazy" />
                                         <div>
-                                            <span>{categoryLabel(item.category)}</span>
+                                            <span>{t(categoryLabel(item.category))}</span>
                                             <strong>{item.title}</strong>
                                         </div>
                                         <i className="ti ti-arrow-up-right" aria-hidden="true" />
-                                    </Link>
+                                    </LocalizedLink>
                                 ))}
                             </div>
                         </section>
