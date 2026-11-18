@@ -353,6 +353,14 @@ const en = {
     'Spécialité': 'Speciality',
     'Langues': 'Languages',
     'Discuter de ce service': 'Discuss this service',
+    'Années de pratique': 'Years of practice',
+    'Projets documentés': 'Documented projects',
+    'Sites vitrines': 'Showcase websites',
+    'Applications web': 'Web applications',
+    'Boutiques en ligne': 'Online shops',
+    'Interfaces sur mesure': 'Custom interfaces',
+    'Spécialités': 'Specialities',
+    'Spécialités : sites vitrines, applications web, boutiques en ligne, interfaces sur mesure.': 'Specialities: showcase websites, web applications, online shops, custom interfaces.',
 };
 
 

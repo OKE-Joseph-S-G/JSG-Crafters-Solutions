@@ -296,6 +296,7 @@ function AboutPortrait({ front, back, name, role }) {
 
 /* Bandeau défilant des spécialités. */
 function SpecialtyMarquee({ services }) {
+    const t = useT();
     const labels = services.length
         ? services.map((service) => service.name)
         : ['Sites vitrines', 'Applications web', 'Boutiques en ligne', 'Interfaces sur mesure'];
@@ -312,7 +313,7 @@ function SpecialtyMarquee({ services }) {
 
     return (
         <div className="marquee">
-            <p className="sr-only">Spécialités : {labels.join(', ')}.</p>
+            <p className="sr-only">{t('Spécialités')} : {labels.join(', ')}.</p>
             <div className="marquee__track" aria-hidden="true">
                 {group('a')}
                 {group('b')}
@@ -323,6 +324,7 @@ function SpecialtyMarquee({ services }) {
 
 function OrbitVisual({ settings, projectCount }) {
     const visualRef = useRef(null);
+    const t = useT();
 
     const handleMove = (event) => {
         const element = visualRef.current;
@@ -396,13 +398,13 @@ function OrbitVisual({ settings, projectCount }) {
                         <strong>
                             <CountUp value={3} suffix="+" />
                         </strong>
-                        <span>Années de pratique</span>
+                        <span>{t('Années de pratique')}</span>
                     </div>
                     <div className="heroVisual__stat">
                         <strong>
                             <CountUp value={projectCount} />
                         </strong>
-                        <span>Projets documentés</span>
+                        <span>{t('Projets documentés')}</span>
                     </div>
                 </div>
             </div>
@@ -439,7 +441,7 @@ export default function Home({
 }) {
     const { site } = usePage().props;
     const t = useT();
-    const typed = useTypewriter(HERO_WORDS);
+    const typed = useTypewriter(HERO_WORDS.map(t));
     const featured = projects.slice(0, 6);
     const verifiedProjects = projects.filter((project) => project.demo_url || project.github_url).length;
     const completeCases = projects.filter(
@@ -484,8 +486,7 @@ export default function Home({
                                 <span className="typeCaret" />
                             </span>
                             <span className="sr-only">
-                                Spécialités : sites vitrines, applications web, boutiques en ligne, interfaces sur
-                                mesure.
+                                {t('Spécialités : sites vitrines, applications web, boutiques en ligne, interfaces sur mesure.')}
                             </span>
                         </p>
 
