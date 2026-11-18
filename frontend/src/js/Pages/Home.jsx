@@ -114,8 +114,8 @@ function CountUp({ value, suffix = '' }) {
 
     return (
         <span ref={ref}>
-            {display}
-            {suffix}
+            <span className="sr-only">{value}{suffix}</span>
+            <span aria-hidden="true">{display}{suffix}</span>
         </span>
     );
 }
@@ -207,15 +207,9 @@ function AboutText({ text }) {
                 const isCaretHere = started && !done && paragraphIndex === activeIndex;
 
                 return (
-                    <p className="aboutParagraph" key={paragraphIndex}>
-                        <span className="sr-only">{paragraph}</span>
-                        <span className="aboutParagraph__ghost" aria-hidden="true">
-                            {paragraph}
-                        </span>
-                        <span className="aboutParagraph__live" aria-hidden="true">
-                            {paragraph.slice(0, visibleCount)}
-                            {isCaretHere ? <span className="aboutCaret" /> : null}
-                        </span>
+                    <p className="aboutParagraph" key={paragraphIndex} aria-label={paragraph}>
+                        {paragraph.slice(0, visibleCount)}
+                        {isCaretHere ? <span className="aboutCaret" aria-hidden="true" /> : null}
                     </p>
                 );
             })}
@@ -441,6 +435,7 @@ export default function Home({
 }) {
     const { site } = usePage().props;
     const t = useT();
+    const [allServices, setAllServices] = useState(false);
     const typed = useTypewriter(HERO_WORDS.map(t));
     const featured = projects.slice(0, 6);
     const verifiedProjects = projects.filter((project) => project.demo_url || project.github_url).length;
@@ -679,11 +674,24 @@ export default function Home({
                         subtitle="Chaque projet est chiffré selon son périmètre réel. Les fourchettes ci-dessous donnent un repère ; le devis final est établi après un échange."
                     />
 
-                    <div className="serviceGrid">
+                    <div className={`serviceGrid ${allServices ? 'is-expanded' : ''}`}>
                         {services.map((service, index) => (
                             <ServiceCard key={service.id} service={service} index={index} />
                         ))}
                     </div>
+
+                    {services.length > 3 ? (
+                        <div className="serviceMoreWrap">
+                            <button
+                                type="button"
+                                className="btn btn--ghost btn--small serviceMore"
+                                onClick={() => setAllServices((value) => !value)}
+                            >
+                                <i className={`ti ${allServices ? 'ti-chevron-up' : 'ti-chevron-down'}`} aria-hidden="true" />
+                                {t(allServices ? 'Voir moins de services' : 'Voir tous les services')}
+                            </button>
+                        </div>
+                    ) : null}
 
                     <p className="pricingNote">
                         <i className="ti ti-info-circle" aria-hidden="true" />
@@ -783,7 +791,7 @@ export default function Home({
                         <SectionHead
                             eyebrow="Retours de projets"
                             title="Ce que disent les projets."
-                            subtitle="Résultats livrés sur des réalisations concrètes — modifiables à tout moment depuis l’administration."
+                            subtitle="Résultats livrés sur des réalisations concrètes, sans résultat inventé."
                             align="center"
                         />
                         <Testimonials testimonials={testimonials} />

@@ -142,7 +142,6 @@ export default function Header({ site, auth }) {
                         Administration
                     </Link>
                 ) : null}
-                <div className="mobilePanel__lang">{switcher}</div>
                 {site.booking_url ? (
                     <a
                         href={site.booking_url}

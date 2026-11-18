@@ -6324,3 +6324,68 @@ a.contactList__item:hover {
         display: none;
     }
 }
+/* =========================================================
+   AUDIT PERPLEXITY â€” corrections 2026-11-18
+   ========================================================= */
+
+/* RÃ©serve l'espace du texte Â« Ã€ propos Â» sans dupliquer le paragraphe dans le DOM */
+.aboutProse {
+    min-height: 210px;
+}
+
+@media (max-width: 700px) {
+    .aboutProse {
+        min-height: 260px;
+    }
+}
+
+/* Compteurs plus lisibles */
+.journeyStats strong,
+.heroVisual__stat strong {
+    font-size: clamp(32px, 3.4vw, 42px);
+}
+
+/* Alignement du paragraphe Preuves (le hÃ©ros reste justifiÃ©, choix validÃ©) */
+.proofIntro p {
+    text-align: left;
+    hyphens: none;
+}
+
+/* Services : 3 offres sur mobile, bouton pour afficher la suite */
+.serviceMoreWrap {
+    display: none;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+.serviceMore {
+    gap: 8px;
+}
+
+@media (max-width: 700px) {
+    .serviceMoreWrap {
+        display: flex;
+    }
+
+    .serviceGrid:not(.is-expanded) .serviceCard:nth-child(n + 4) {
+        display: none;
+    }
+}
+
+/* Espace pour le bouton WhatsApp flottant */
+@media (max-width: 700px) {
+    .site {
+        padding-bottom: 70px;
+    }
+}
+
+/* Le losange du logo ne doit pas dÃ©passer sous l'en-tÃªte */
+.brand__mark {
+    width: 34px;
+    height: 34px;
+}
+
+.brand__mark > span {
+    font-size: 11.5px;
+}
+
