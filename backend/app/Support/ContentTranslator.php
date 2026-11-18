@@ -10,7 +10,7 @@ class ContentTranslator
     private const FIELDS = [
         'experience' => ['role', 'company', 'description'],
         'education' => ['degree', 'school', 'description'],
-        'skill' => ['category', 'level'],
+        'skill' => ['name', 'category', 'level'],
         'service' => ['name', 'description', 'summary', 'price_label', 'tagline', 'features'],
         'faq' => ['question', 'answer'],
         'step' => ['title', 'description'],
