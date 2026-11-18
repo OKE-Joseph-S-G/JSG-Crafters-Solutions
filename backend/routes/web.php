@@ -88,6 +88,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::post('journey/skills', [AdminJourneyController::class, 'storeSkill'])->name('journey.skills.store');
     Route::put('journey/skills/{skill}', [AdminJourneyController::class, 'updateSkill'])->name('journey.skills.update');
     Route::delete('journey/skills/{skill}', [AdminJourneyController::class, 'destroySkill'])->name('journey.skills.destroy');
+    Route::post('journey/skills/{skill}/toggle-visible', [AdminJourneyController::class, 'toggleSkillVisibility'])->name('journey.skills.toggle-visible');
 
     Route::get('settings', [AdminSettingController::class, 'edit'])->name('settings.edit');
     Route::put('settings', [AdminSettingController::class, 'update'])->name('settings.update');

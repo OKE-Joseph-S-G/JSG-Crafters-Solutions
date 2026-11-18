@@ -284,12 +284,21 @@ export default function JourneyIndex({ experiences, educations, skills }) {
 
                 <div className="skillAdminGrid">
                     {skills.map((skill) => (
-                        <article className="skillAdmin" key={skill.id}>
+                        <article className={`skillAdmin ${skill.is_visible ? '' : 'is-hidden'}`} key={skill.id}>
                             <div>
                                 <strong>{skill.name}</strong>
                                 <span>{skill.category} · {skill.level}</span>
                             </div>
                             <div className="dataTable__actions">
+                                <button
+                                    type="button"
+                                    className={`btn btn--small btn--publish ${skill.is_visible ? 'btn--ghost' : 'btn--primary'}`}
+                                    onClick={() => router.post(`/admin/journey/skills/${skill.id}/toggle-visible`, {}, { preserveScroll: true })}
+                                    title={skill.is_visible ? 'Masquer du site' : 'Afficher sur le site'}
+                                >
+                                    <i className={`ti ${skill.is_visible ? 'ti-eye-off' : 'ti-eye'}`} aria-hidden="true" />
+                                    {skill.is_visible ? 'Masquer' : 'Afficher'}
+                                </button>
                                 <button type="button" className="iconBtn" onClick={() => setModal({ type: 'skill', item: skill })} title="Modifier">
                                     <i className="ti ti-pencil" aria-hidden="true" />
                                 </button>

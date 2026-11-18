@@ -85,6 +85,16 @@ class JourneyController extends Controller
         return back()->with('success', 'Compétence supprimée.');
     }
 
+    public function toggleSkillVisibility(Skill $skill): RedirectResponse
+    {
+        $skill->update(['is_visible' => ! $skill->is_visible]);
+
+        return back()->with(
+            'success',
+            $skill->is_visible ? 'Compétence affichée sur le site.' : 'Compétence masquée du site.',
+        );
+    }
+
     /**
      * @return array<string, mixed>
      */

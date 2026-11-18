@@ -17,7 +17,7 @@ class CvController extends Controller
         return Inertia::render('Cv', [
             'experiences' => ContentTranslator::collection(Experience::orderBy('sort')->get(), 'experience'),
             'educations' => ContentTranslator::collection(Education::orderBy('sort')->get(), 'education'),
-            'skills' => ContentTranslator::collection(Skill::orderBy('sort')->get(), 'skill'),
+            'skills' => ContentTranslator::collection(Skill::where('is_visible', true)->orderBy('sort')->get(), 'skill'),
             'projects' => ContentTranslator::collection(
                 Project::where('is_published', true)->where('is_featured', true)->orderBy('sort')->limit(4)->get(),
                 'project',

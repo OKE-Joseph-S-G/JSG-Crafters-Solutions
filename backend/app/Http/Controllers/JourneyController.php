@@ -13,7 +13,7 @@ class JourneyController extends Controller
 {
     public function __invoke(): Response
     {
-        $skills = ContentTranslator::collection(Skill::orderBy('sort')->get(), 'skill');
+        $skills = ContentTranslator::collection(Skill::where('is_visible', true)->orderBy('sort')->get(), 'skill');
 
         return Inertia::render('Journey', [
             'experiences' => ContentTranslator::collection(Experience::orderBy('sort')->get(), 'experience'),
