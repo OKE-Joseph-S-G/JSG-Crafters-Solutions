@@ -785,6 +785,27 @@ export default function Home({
                 </div>
             </section>
 
+            {/* ---------- Éducation (bandeau) ---------- */}
+            <section className="section section--tight">
+                <div className="container">
+                    <div className="eduStrip reveal">
+                        <div>
+                            <span className="hero__eyebrow">{t('Formation')}</span>
+                            <h2>{t('Apprendre en continu, livrer avec rigueur.')}</h2>
+                        </div>
+                        <div className="eduStrip__items">
+                            {educations.map((education) => (
+                                <div className="eduStrip__item" key={education.id}>
+                                    <span>{education.period}</span>
+                                    <strong>{education.degree}</strong>
+                                    <em>{education.school}</em>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {testimonials?.length ? (
                 <section className="section">
                     <div className="container">
@@ -906,26 +927,6 @@ export default function Home({
                 </div>
             </section>
 
-            {/* ---------- Éducation (bandeau) ---------- */}
-            <section className="section section--tight">
-                <div className="container">
-                    <div className="eduStrip reveal">
-                        <div>
-                            <span className="hero__eyebrow">Formation</span>
-                            <h2>{t('Apprendre en continu, livrer avec rigueur.')}</h2>
-                        </div>
-                        <div className="eduStrip__items">
-                            {educations.map((education) => (
-                                <div className="eduStrip__item" key={education.id}>
-                                    <span>{education.period}</span>
-                                    <strong>{education.degree}</strong>
-                                    <em>{education.school}</em>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
         </PublicLayout>
     );
 }

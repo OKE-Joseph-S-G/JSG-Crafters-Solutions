@@ -6342,7 +6342,18 @@ a.contactList__item:hover {
 /* Compteurs plus lisibles */
 .journeyStats strong,
 .heroVisual__stat strong {
-    font-size: clamp(32px, 3.4vw, 42px);
+    font-size: clamp(36px, 3.6vw, 48px);
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.proofCard strong {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Le paragraphe d'accroche du formulaire reste aligné à gauche */
+.contactSection__intro .lead {
+    text-align: left;
+    hyphens: none;
 }
 
 /* Alignement du paragraphe Preuves (le hÃ©ros reste justifiÃ©, choix validÃ©) */
@@ -6375,7 +6386,7 @@ a.contactList__item:hover {
 /* Espace pour le bouton WhatsApp flottant */
 @media (max-width: 700px) {
     .site {
-        padding-bottom: 70px;
+        padding-bottom: 96px;
     }
 }
 
